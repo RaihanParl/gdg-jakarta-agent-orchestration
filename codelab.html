@@ -48,7 +48,7 @@ herdr --skill &gt; .agents/skills/herdr/SKILL.md
 <td>Edit only <code>src/attendees.js</code></td>
 </tr>
 </tbody></table>
-<p>The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow inspected on <code>minipc-amp</code>, without requiring remote infrastructure.</p>
+<p>The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow on the speaker’s always-on PC, without requiring remote infrastructure.</p>
 <p><strong>Checkpoint:</strong> you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.</p>
 </section><section id="step-2" class="step" tabindex="-1"><p class="step-meta">Step 2 of 8 · 5 minutes</p><h1>Start the project and inspect the baseline</h1><p>From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:</p>
 <pre><code class="language-bash">git switch -c workshop/local

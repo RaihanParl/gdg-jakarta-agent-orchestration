@@ -65,7 +65,7 @@ By the end, you can assign separate work to agents, relay a result between them,
 | Capacity worker | Edit only `src/capacity.js` |
 | Attendee worker | Edit only `src/attendees.js` |
 
-The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow inspected on `minipc-amp`, without requiring remote infrastructure.
+The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow on the speaker’s always-on PC, without requiring remote infrastructure.
 
 **Checkpoint:** you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.
 

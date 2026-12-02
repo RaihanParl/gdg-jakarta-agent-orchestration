@@ -5,7 +5,7 @@ description: Coordinate the GDG workshop backlog through isolated Antigravity wo
 
 # Herdr orchestration for the workshop
 
-This teaching version follows the current minipc-amp pattern: isolated coding worktrees, verified team addresses, and push-only result or blocker messages. Use the installed herdr skill for current CLI syntax and caller verification. Require a real Herdr-managed pane and the correct workshop repository before terminal control. Never manufacture environment or caller identity.
+This teaching version follows the speaker’s always-on PC workflow: isolated coding worktrees, verified team addresses, and push-only result or blocker messages. Use the installed herdr skill for current CLI syntax and caller verification. Require a real Herdr-managed pane and the correct workshop repository before terminal control. Never manufacture environment or caller identity.
 
 ## Plan
 
