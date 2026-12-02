@@ -1,0 +1,311 @@
+author: GDG Jakarta Workshop
+summary: Coordinate Antigravity agents with Herdr and a reusable orchestration skill
+id: one-developer-many-agents
+categories: ai, developer-tools
+status: Draft
+environments: Web
+
+# One Developer. One Month. A Thousand Deliveries.
+
+## Before the workshop
+Duration: 0:00
+
+Complete this preparation before the one-hour session. The opening takes 15 minutes, this lab takes 40 minutes, and discussion takes 5 minutes. Materials are in English. The instructor delivers the session in Indonesian.
+
+### Prerequisites
+
+You should be comfortable opening a terminal, reading JavaScript, and inspecting a Git diff. Use macOS or Linux for the commands below, or an instructor-tested WSL environment on Windows. Native PowerShell needs different shell syntax.
+
+Install Node.js 22 or newer, Git, Herdr TUI, and the **Antigravity CLI** before arriving. The Antigravity desktop app alone does not provide the terminal sessions used in this lab. Follow the official [Antigravity quickstart](https://antigravity.google/docs/getting-started?tab=cli) and [Herdr install guide](https://herdr.dev/tui/docs/install/). Sign in to Antigravity, select a Gemini model available to your account, and successfully complete a small test prompt. You need network access and sufficient agent quota for one coordinator and two worker sessions. No Google Cloud project or deployment is required.
+
+Clone the unfinished workshop starter into a fresh directory:
+
+```bash
+git clone https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git
+cd gdg-jakarta-agent-orchestration
+```
+
+This repository contains the unfinished project and the codelab. It has no facilitator solutions. Keep your workshop changes local.
+
+From the cloned repository root, check:
+
+```bash
+node --version
+git --version
+herdr --version
+agy --help
+```
+
+Install the release-matched official Herdr skill into this project:
+
+```bash
+mkdir -p .agents/skills/herdr
+herdr --skill > .agents/skills/herdr/SKILL.md
+```
+
+The custom `.agents/skills/herdr-orchestration/SKILL.md` is already in the repository. The official Herdr skill supplies tool mechanics. The custom skill supplies this workshop's coordination policy. See [Herdr skill documentation](https://herdr.dev/tui/docs/agent-skill/) and [Antigravity skills](https://antigravity.google/docs/skills).
+
+**Ready check:** `agy` opens, you can get a response using Gemini, and both skill files exist. Exit the test agent before beginning the lab. If setup is incomplete, pair with a prepared attendee so you can still practise coordination within the time limit.
+
+## What you will build
+Duration: 3:00
+
+You will fix a small event-registration backend for GDG Jakarta. One agent fixes capacity calculations while another fixes attendee deduplication. You coordinate their work, review the results, and then connect the reviewed functions in an event summary.
+
+By the end, you can assign separate work to agents, relay a result between them, distinguish an agent's state from evidence of success, and adapt a reusable orchestration skill.
+
+### The roles
+
+| Role | Responsibility |
+| --- | --- |
+| You | Choose tasks, inspect evidence, and accept the result |
+| Antigravity coordinator | Delegate through Herdr, read responses, relay context, and track dependencies |
+| Capacity worker | Edit only `src/capacity.js` |
+| Attendee worker | Edit only `src/attendees.js` |
+
+The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow inspected on `minipc-amp`, without requiring remote infrastructure.
+
+**Checkpoint:** you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.
+
+## Start the project and inspect the baseline
+Duration: 5:00
+
+From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:
+
+```bash
+git switch -c workshop/local
+git add .agents/skills/herdr/SKILL.md
+git commit -m "Install release-matched Herdr skill for workshop"
+git tag workshop-start
+npm test
+```
+
+The `workshop-start` tag is local to your fresh clone. Leave it on this starting revision. Do not force-update an existing tag or reuse a previous participant run; use a fresh clone instead.
+
+Git needs your name and email configured. If the commit asks for them, set your preferred identity locally in this new repository and repeat the commit. There are no package dependencies, so `npm install` is unnecessary.
+
+**Expected baseline: 11 tests, 3 passing and 8 failing.** These failures are the backlog, not setup problems. The starter's demo returns zero values until you complete the lab.
+
+Start Herdr:
+
+```bash
+herdr
+```
+
+If Herdr attaches to an existing session, open a fresh shell pane for this lab and enter the extracted `starter` directory there. Before launching the coordinator, check in that pane:
+
+```bash
+pwd
+printenv HERDR_ENV
+herdr --help
+herdr agent
+```
+
+`pwd` must show your workshop repository and `HERDR_ENV` must be `1`. Use this shell for the coordinator:
+
+```bash
+agy
+```
+
+Choose a Gemini model available to your account. Keep the normal permission settings and read any prompts that need your decision.
+
+**Checkpoint:** the coordinator runs inside a Herdr pane in the correct directory. You can see its state in Herdr.
+
+## Plan the backlog
+Duration: 4:00
+
+Paste this into the coordinator:
+
+```text
+Use the herdr-orchestration skill in plan-only mode.
+Read AGENTS.md and issues/01-capacity.md, issues/02-attendees.md,
+and issues/03-summary.md. Explain the dependencies, file ownership,
+and test evidence required for each task.
+Do not start agents or edit files yet.
+```
+
+Check the plan against this contract:
+
+| Issue | Writable file | Test command | Dependency |
+| --- | --- | --- | --- |
+| 01 Capacity | `src/capacity.js` | `npm run test:capacity` | None |
+| 02 Attendees | `src/attendees.js` | `npm run test:attendees` | None |
+| 03 Summary | `src/summary.js` | `npm run test:summary` | Review 01 and 02 first |
+
+Confirmed registrations consume their **seat count**, including repeated bookings by the same email. The attendee list counts **unique normalized emails**. These are different measures.
+
+**Checkpoint:** the coordinator proposes two independent workers and keeps issue 03 for later. Correct the plan before launching if it gives both workers the same file.
+
+## Inspect the orchestration skill
+Duration: 5:00
+
+Open `.agents/skills/herdr-orchestration/SKILL.md` in your editor. Its frontmatter makes the skill discoverable:
+
+```yaml
+---
+name: herdr-orchestration
+description: Coordinate the GDG workshop backlog through named Antigravity agents in Herdr. Use when assigned the coordinator role for the capacity and attendee issues. Worker tasks do not activate this skill.
+---
+```
+
+Read the delegation, communication, and review sections. Find the instructions that:
+
+1. Verify a worker bootstrap receipt before launching the rest of the team.
+2. Give coding workers separate branches and worktrees.
+3. Require direct READY or BLOCKED pushes instead of polling.
+4. Pause for your review before integrating the dependent summary task.
+
+Ask the coordinator:
+
+```text
+Explain which instructions come from the official herdr skill and
+which come from herdr-orchestration. Show the worker assignment and
+return format you will use. Keep this plan-only.
+```
+
+Herdr provides the control surface. The skill tells the coordinator how to use it for this task. Separate conversations need explicit context handoffs.
+
+If the skill does not appear, restart the coordinator from the repository after checking its path. You can also explicitly ask the agent to read the two `SKILL.md` files. Current Antigravity CLI versions expose skills as slash commands, but natural-language invocation keeps this exercise independent of command-menu changes.
+
+**Checkpoint:** the worker assignment includes issue path, writable file, acceptance criteria, targeted test command, and expected response.
+
+## Run two workers in parallel
+Duration: 8:00
+
+Paste this into the coordinator:
+
+```text
+Execute the plan using herdr-orchestration and the official herdr skill.
+Verify this coordinator pane and workspace as the worker push target.
+Create two isolated worktrees from workshop-start:
+../gdg-capacity on workshop/capacity and
+../gdg-attendees on workshop/attendees.
+Create sibling worker panes here, preserving my focus, with each
+worker in its own worktree. Use Antigravity CLI and Gemini.
+Bootstrap the first worker and require a pushed identity/cwd/route
+receipt before launching the second. Keep the team allowlist current.
+Then brief both independent workers without waiting for either result.
+Capacity owns issue 01; attendees owns issue 02. Each may commit only
+its assigned source file after the targeted suite passes.
+Workers must push READY or BLOCKED directly to this verified pane.
+Yield when workers have the work. No polling, agent wait, --wait,
+watchers, extra helpers, remote pushes, or GitHub writes.
+On both READY handoffs, inspect the exact commits and test evidence,
+then pause for my review. Do not integrate or implement issue 03 yet.
+```
+
+You should see two additional agent panes. They may finish at different times. Observe how the coordinator uses the Herdr control surface. The following are **command patterns** for reading the transcript, not another set of commands you must run:
+
+```bash
+git worktree add ../gdg-capacity -b workshop/capacity workshop-start
+herdr pane split --current --direction right --cwd <worker-worktree> --no-focus
+herdr agent start <unique-name> --kind agy --pane <returned-pane-id>
+herdr agent prompt <worker> "<bounded assignment and verified return address>"
+# From the worker, send its result directly to the coordinator:
+herdr agent prompt <verified-coordinator-pane> "READY <issue, head, test evidence>"
+```
+
+The coordinator should parse actual pane IDs from JSON and choose split directions that fit your screen. Names and IDs shown in angle brackets are placeholders in this explanation only. The installed binary's help is the command authority.
+
+**Checkpoint:** each worker pushes a READY handoff with its commit SHA. The capacity suite passes 4 tests in its worktree and the attendee suite passes 4 tests in its worktree. The coordinator checkout is still unchanged. Its full suite remains at 3 passing and 8 failing until you integrate the worker commits.
+
+## Relay context between agents
+Duration: 5:00
+
+The fixture has two confirmed bookings under differently formatted versions of Ayu's email. Ask the coordinator to reconcile the meaning of the two workers' results:
+
+```text
+Relay a contract question to the capacity worker: should the repeated
+Ayu email reduce the reserved-seat total? Ask for the fixture's reserved
+seats and remaining seats, with a reason based on the issue contract.
+Then pass that result to the attendee worker and ask it to explain why
+the same fixture has a different unique-attendee count.
+Ask each worker to push its answer to this verified coordinator pane.
+Summarize those handoffs. Keep code unchanged and do not poll.
+```
+
+Expected explanation: the fixture reserves **6 seats**, leaves **4 seats**, and contains **2 unique confirmed attendee emails**. Deduplicating emails does not cancel confirmed bookings. The coordinator supplies the relevant context to the second worker through another prompt.
+
+Inspect one pushed READY handoff. It should state the issue, worktree/branch, tested commit SHA, changed file, actual test command/outcome, and blockers. Ask for missing evidence if necessary.
+
+**No polling:** the coordinator should yield while workers act, then resume on a direct pushed message. A report file or idle state is insufficient as a notification. If a delivery error or worker-reported failure occurs, inspect that specific problem once before retrying. If startup or an approval blocks an agent, inspect the actual dialog. Do not send blind confirmation keys.
+
+**Checkpoint:** you can identify the message the coordinator relayed and explain why the second worker needed that context.
+
+## Review and integrate the result
+Duration: 7:00
+
+From a shell in the coordinator checkout, review the two worker commits and run their targeted checks:
+
+```bash
+git -C ../gdg-capacity show --stat HEAD
+git -C ../gdg-capacity show HEAD -- src/capacity.js
+(cd ../gdg-capacity && npm run test:capacity)
+git -C ../gdg-attendees show --stat HEAD
+git -C ../gdg-attendees show HEAD -- src/attendees.js
+(cd ../gdg-attendees && npm run test:attendees)
+```
+
+Compare the current worker heads with the SHAs in the READY handoffs. Each commit should change only its assigned source file. Read the code and confirm the input arrays stay intact, cancelled registrations have no effect, and capacity counts seats rather than unique emails. If another file changed, ask why before accepting it. Do not automatically discard unfamiliar changes.
+
+When you accept both fixes, send the coordinator:
+
+```text
+I reviewed both worker commits and their targeted tests.
+Verify their heads still match the reviewed READY handoffs, then
+cherry-pick those two commits into this coordinator checkout.
+Implement issue 03 now. You alone may edit src/summary.js.
+Reuse both helpers through imports, without duplicating their algorithms.
+Run summary tests, the complete suite, and the demo.
+Report actual outputs and remaining concerns. Leave the summary
+uncommitted for my final review. Preserve worktrees. No remote writes.
+```
+
+After the two cherry-picks, the full suite should have 8 passing tests and 3 failing summary tests. After the summary implementation, all 11 should pass.
+
+Then independently run:
+
+```bash
+npm test
+npm run demo
+git diff --stat workshop-start
+git diff -- src/summary.js
+```
+
+**Expected final check: 11 tests passing.** The demo prints:
+
+```json
+{
+  "eventId": "gdg-jakarta",
+  "remaining": 4,
+  "attendeeCount": 2
+}
+```
+
+Inspect the summary imports. Passing tests alone could hide copied algorithms that violate the reuse requirement. The diff against `workshop-start` should contain exactly three source files. Two reviewed worker commits are already in your local history. If you want to keep the integrated result, commit `src/summary.js` after final review. Preserve the worktrees. No remote push, PR merge, or issue closure is required.
+
+**Checkpoint:** you can explain what each worker changed, what the coordinator integrated, and what evidence you personally reviewed.
+
+## Adapt the skill for your own project
+Duration: 3:00
+
+Choose one coordination rule you want to carry into your own repository. Examples include requiring a reproduction before fixing a bug, defining ownership before parallel edits, or requiring a reviewer to check a contract that tests do not cover.
+
+Add one task-specific instruction to `.agents/skills/herdr-orchestration/SKILL.md`. Ask the coordinator to explain how that instruction would change its next assignment. You do not need to start another agent.
+
+Use these questions for the final discussion:
+
+- Which tasks were independent, and where did the dependency matter?
+- Which message helped another agent make a correct decision?
+- What evidence did you need beyond an idle state?
+- How did separate worktrees make integration easier to review?
+
+Your result is a reviewed local change and a reusable orchestration skill. Scaling this approach to a larger backlog adds prioritization, resource limits, repository-specific verification, and review capacity. On the speaker's setup, Amp and Codex Cloud are additional agent surfaces; this workshop keeps its hands-on focus on Antigravity and Herdr. The month in the title is the speaker's case study, not a promised workshop throughput.
+
+### References
+
+- [Google Antigravity quickstart](https://antigravity.google/docs/getting-started?tab=cli)
+- [Antigravity agent skills](https://antigravity.google/docs/skills)
+- [Herdr agent automation](https://herdr.dev/tui/docs/agent-automation/)
+- [Herdr agent state and supported agents](https://herdr.dev/tui/docs/agents/)
+- [Herdr official skill](https://herdr.dev/tui/docs/agent-skill/)

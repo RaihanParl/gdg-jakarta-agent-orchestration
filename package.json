@@ -1,0 +1,16 @@
+{
+  "name": "gdg-agent-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:capacity": "node --test test/capacity.test.js",
+    "test:attendees": "node --test test/attendees.test.js",
+    "test:summary": "node --test test/summary.test.js",
+    "demo": "node src/demo.js"
+  }
+}
