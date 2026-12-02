@@ -12,7 +12,7 @@ Building an agent orchestration workflow with Google Antigravity and Herdr to de
 ## Start here: your mission and setup
 Duration: 0:00
 
-<div class="step-brief"><p><strong>GOAL</strong> Understand the task, then finish setup before arriving.</p><p><strong>WHERE</strong> Read this page; run prework commands in your TERMINAL.</p><p><strong>LOOK FOR</strong> A working Gemini prompt and a fresh unfinished project.</p></div>
+<div class="step-brief"><p><strong>GOAL</strong> Install the tools, test Antigravity with Gemini, and prepare a fresh starter project before the workshop.</p><p><strong>WHERE</strong> Read this page; run prework commands in your TERMINAL.</p><p><strong>LOOK FOR</strong> A working Gemini prompt and a fresh unfinished project.</p></div>
 
 
 <div class="mission">
@@ -20,7 +20,7 @@ Duration: 0:00
 <h2>Fix one registration backend. Lead two AI workers.</h2>
 <p>You are helping the GDG team answer two questions: <strong>How many seats are left?</strong> and <strong>How many different people registered?</strong> The starter gets these wrong. You will ask an Antigravity coordinator to assign two fixes to separate workers, review their results, then combine them.</p>
 <div class="outcomes"><div><span>STARTING DEMO</span><strong>0 seats left · 0 attendees</strong><small>11 tests: 3 pass, 8 fail</small></div><div><span>YOUR FINISHED RESULT</span><strong>4 seats left · 2 attendees</strong><small>11 tests: all passing</small></div></div>
-<p><strong>You leave with:</strong> a fixed JavaScript backend, experience coordinating agents, and an orchestration skill you can adapt to your own project.</p>
+<p><strong>You leave with:</strong> a visible registration dashboard backed by your fixed JavaScript code, experience coordinating agents, and an orchestration skill you can adapt to your own project.</p>
 </div>
 
 ### The workflow you will practise
@@ -120,7 +120,7 @@ The fixture in `fixtures/event.js` represents an event with **10 seats**. Confir
 | How many seats remain? | **4** | 10 seats minus 6 confirmed seats |
 | How many unique attendees? | **2** | Ayu and Budi, after normalizing emails |
 
-The demo is a small Node.js backend that prints a JSON summary. You will edit three source modules through the agents. The fixture and tests are already provided.
+The project includes a small registration dashboard. It imports the actual backend summary code and displays the seat count, unique attendees, booking rows, and JSON response. After the agents fix and integrate the three source modules, refresh the page to see the result. The frontend, fixture, and tests are already provided; workers keep their existing source-file ownership.
 
 ### Your route through the lab
 
@@ -152,7 +152,7 @@ The coordinator implements the summary only after you request the integration ph
 ## Start the project and inspect the baseline
 Duration: 5:00
 
-<div class="step-brief"><p><strong>GOAL</strong> See the starting failures and open your coordinator.</p><p><strong>WHERE</strong> TERMINAL first; then Antigravity inside a Herdr pane.</p><p><strong>LOOK FOR</strong> 3 passing / 8 failing tests, then an Antigravity input prompt.</p></div>
+<div class="step-brief"><p><strong>GOAL</strong> See the starting failures and open your coordinator.</p><p><strong>WHERE</strong> TERMINAL first; then Antigravity inside a Herdr pane.</p><p><strong>LOOK FOR</strong> 3 passing / 8 failing tests, a dashboard showing 0 / 0, then an Antigravity input prompt.</p></div>
 
 From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:
 
@@ -186,7 +186,26 @@ Git needs your name and email configured. If the commit asks for them, set your 
 <figure class="lesson-figure"><a href="codelab-assets/01-baseline.png" target="_blank" rel="noopener" aria-label="Enlarge Starting test output"><img src="codelab-assets/01-baseline.png" alt="Starting test output" loading="lazy"></a><figcaption>The real rehearsal starts with 3 passing and 8 failing tests. This is the intended backlog, so continue to the planning step. <span>Click the image to enlarge.</span></figcaption></figure>
 
 
-Keep this codelab open in your browser. You will use one terminal for Herdr and the coordinator, plus a second normal terminal tab later to review commits and run tests.
+
+### See the broken result in your browser
+
+Open a second normal terminal tab, enter this same workshop project directory, and start the frontend:
+
+**TERMINAL — run this command block:**
+
+```bash
+npm run web
+```
+
+Open **http://localhost:4173** in your browser. Keep this server terminal running. The first view shows **0 remaining seats**, **0 unique attendees**, and an amber message saying the fixture is not correct yet. These values come from the unfinished `buildSummary` function.
+
+The booking list shows why the correct answers will be **4 remaining seats** and **2 unique attendees**. The target labels are the fixture expectations; the large numbers are your current code’s actual output.
+
+<figure class="lesson-figure"><a href="codelab-assets/07-frontend-before.png" target="_blank" rel="noopener" aria-label="Enlarge the unfinished registration dashboard"><img src="codelab-assets/07-frontend-before.png" alt="Registration dashboard before fixes: 0 remaining seats, 0 unique attendees, amber warning and four booking records" loading="lazy"></a><figcaption><strong>Before the fixes.</strong> This screenshot comes from the unfinished starter running locally. Keep the browser open while the agents work; refresh after integration. <span>Click the image to enlarge.</span></figcaption></figure>
+
+Return to your first terminal tab to start Herdr below. Later, run review commands from a third normal terminal tab in the project root; leave both the web server and the coordinator running.
+
+Keep the codelab and registration dashboard open in your browser. Use separate terminal tabs for the web server, Herdr/coordinator, and your later review commands.
 
 Start Herdr:
 
@@ -383,9 +402,9 @@ Inspect one pushed READY handoff. It should state the issue, worktree/branch, te
 ## Review and integrate the result
 Duration: 7:00
 
-<div class="step-brief"><p><strong>GOAL</strong> Accept the two fixes, then combine them into the summary.</p><p><strong>WHERE</strong> TERMINAL for your review; COORDINATOR CHAT for integration approval.</p><p><strong>LOOK FOR</strong> 11 passing tests and a demo with remaining: 4, attendeeCount: 2.</p></div>
+<div class="step-brief"><p><strong>GOAL</strong> Accept the two fixes, then combine them into the summary.</p><p><strong>WHERE</strong> TERMINAL for your review; COORDINATOR CHAT for integration approval.</p><p><strong>LOOK FOR</strong> 11 passing tests and a refreshed dashboard with 4 remaining seats / 2 attendees.</p></div>
 
-Open a second terminal tab and enter your workshop repository root (the coordinator checkout, not either worker folder). Keep the Antigravity coordinator open in Herdr. In this normal shell, review the two worker commits and run their targeted checks:
+Open a third terminal tab and enter your workshop repository root (the coordinator checkout, not either worker folder). Keep the Antigravity coordinator open in Herdr. In this normal shell, review the two worker commits and run their targeted checks:
 
 **TERMINAL — run this command block:**
 
@@ -442,6 +461,15 @@ git diff -- src/summary.js
 
 
 <figure class="lesson-figure"><a href="codelab-assets/06-final.png" target="_blank" rel="noopener" aria-label="Enlarge Final independent test and demo output"><img src="codelab-assets/06-final.png" alt="Final independent test and demo output" loading="lazy"></a><figcaption>After integration, run your own checks in the review terminal. Expect 11 tests passing and the JSON values shown here. <span>Click the image to enlarge.</span></figcaption></figure>
+
+
+### Watch the result change
+
+Return to **http://localhost:4173** and click **Refresh current code**. The page reloads your current modules: it should now show **4 remaining seats**, **2 unique attendees**, four bright available-seat blocks, and the matching JSON response. The status changes to “Fixture matches.”
+
+<figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption><strong>After integration.</strong> Browser-verified against the reference implementation in a separate local check. Your page uses your integrated source modules. The visual fixture check accompanies the full 11-test verification. <span>Click the image to enlarge.</span></figcaption></figure>
+
+If the view is still wrong, confirm the web server is running from the coordinator checkout, then refresh after saving the integration. Do not edit the frontend to force the expected numbers. If port 4173 is already in use, stop the previous workshop server or choose another port with the `PORT` environment variable.
 
 Inspect the summary imports. Passing tests alone could hide copied algorithms that violate the reuse requirement. The diff against `workshop-start` should contain exactly three source files. Two reviewed worker commits are already in your local history. If you want to keep the integrated result, commit `src/summary.js` after final review. Preserve the worktrees. No remote push, PR merge, or issue closure is required.
 

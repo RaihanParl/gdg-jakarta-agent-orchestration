@@ -13,6 +13,7 @@
     "test:summary": "node --test test/summary.test.js",
     "demo": "node src/demo.js",
     "verify:handoff": "node scripts/verify-handoff.js",
-    "test:tools": "node --test scripts/test-verify-handoff.test.js"
+    "test:tools": "node --test scripts/test-verify-handoff.test.js",
+    "web": "node scripts/serve-web.js"
   }
 }

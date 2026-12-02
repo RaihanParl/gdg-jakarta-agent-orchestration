@@ -11,3 +11,5 @@ Do not start more agents unless explicitly assigned the coordinator role. Worker
 Run your issue's targeted suite. Other suites intentionally fail before integration. Preserve worktrees at the end. Do not inspect facilitator solutions outside this project.
 
 For this lab, each worker keeps exactly one unpublished commit directly on workshop-start. After a requested review fix, amend only that owned commit, rerun the targeted suite, and push a new READY SHA. After READY, leave files unchanged until a coordinator instruction. The coordinator/participant runs `npm run verify:handoff -- --worktree <worker-root> --file <assigned-source> --head <READY-SHA>` before accepting that commit. This verifies the linked repository, expected branch, complete diff, clean worktree, single base parent, reported head, and targeted tests.
+
+The provided web/ UI and scripts/serve-web.js are read-only workshop infrastructure. They import the real summary module; do not change them to force expected output. The participant starts npm run web in a separate terminal and refreshes http://localhost:4173 after integration.

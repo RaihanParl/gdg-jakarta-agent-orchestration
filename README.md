@@ -93,3 +93,7 @@ The initial demo prints unfinished zero values. Completing the exercise produces
 **Raihan Parlaungan — Senior Software Engineer at Indivara.**
 
 9+ years of engineering experience spanning production systems, engineering leadership, data platforms, and backend/cloud mentoring.
+
+## Visual demo
+
+Run `npm run web` from this project root and open http://localhost:4173. Keep that terminal running while using Herdr in another tab. The unfinished dashboard shows 0 remaining seats and 0 attendees. After reviewed integration, refresh it to see 4 remaining seats and 2 unique attendees. The page imports the actual summary function; the agents still edit only the three assigned source modules. No package installation is needed.
