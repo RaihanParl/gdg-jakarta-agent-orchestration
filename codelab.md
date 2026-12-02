@@ -233,6 +233,8 @@ On both READY handoffs, inspect the exact commits and test evidence,
 then pause for my review. Do not integrate or implement issue 03 yet.
 ```
 
+New worker folders may trigger Antigravity’s workspace trust dialog. Read the exact path and approve only the workshop worktree you intend to use. The coordinator can pause to request this decision; it must not send blind confirmation keys.
+
 You should see two additional agent panes. They may finish at different times. Observe how the coordinator uses the Herdr control surface. The following are **command patterns** for reading the transcript, not another set of commands you must run:
 
 ```bash
