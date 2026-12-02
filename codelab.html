@@ -6,6 +6,9 @@
 
 .before-after{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 28px}.before-after figure{margin:0;border:1px solid #d8e1e9;border-radius:7px;overflow:hidden;background:#f8fafc}.before-after a{display:block}.before-after img{display:block;width:100%;height:auto;object-fit:contain;background:#0b120f}.before-after figcaption{padding:13px 16px;font-size:14px;line-height:1.5}.before-after figcaption strong{display:block;font-size:16px}.before-after figcaption span{display:block;color:#526171;margin-top:3px}.agent-map{display:grid;grid-template-columns:1fr 26px 1.35fr 26px 1fr;align-items:center;gap:10px;margin:22px 0}.map-node{padding:16px;border:1px solid #cbd8e4;border-radius:6px;background:#f3f7fb;text-align:center}.map-node strong{display:block;font-size:15px}.map-node span{display:block;font-size:13px;color:#526171;margin-top:4px;line-height:1.45}.map-workers{display:grid;gap:10px}.map-workers .map-node{background:#f0f7ef;border-color:#c9dcc6}.map-arrow{text-align:center;font-size:24px;color:#527291}@media(max-width:650px){.before-after{grid-template-columns:1fr;gap:14px}.before-after img{height:auto}.agent-map{grid-template-columns:1fr;gap:7px}.map-workers{grid-template-columns:1fr 1fr;gap:8px}.map-node{padding:13px 10px}.map-node strong{font-size:14px}.map-arrow{transform:rotate(90deg);line-height:1}.map-node span{font-size:13px}}@media print{.before-after,.agent-map{break-inside:avoid}}
 
+
+.agent-map{grid-template-columns:minmax(0,1fr) 80px minmax(0,1.15fr) 80px minmax(0,1.3fr);gap:12px}.map-user{background:#eaf3ff;border-color:#a9c5e8}.map-exchange{text-align:center;display:grid;gap:12px;font-size:12px;color:#526171;line-height:1.4}.map-exchange span{display:block}.map-exchange span:after{display:block;font-size:24px;color:#527291;line-height:1.1;margin-top:4px}.to-next:after{content:'→'}.to-prev:after{content:'←'}@media(max-width:650px){.agent-map{grid-template-columns:1fr;gap:10px}.map-exchange{grid-template-columns:1fr 1fr;font-size:13px;gap:16px}.to-next:after{content:'↓'}.to-prev:after{content:'↑'}}
+
 </style></head><body><header><strong>One Developer. One Month. A Thousand Deliveries.</strong><p>Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day</p><p>40-minute codelab · GDG Jakarta</p></header><div class="shell"><aside aria-label="Codelab steps"><h2>Steps</h2><button class="step-link" data-step="0" aria-controls="step-0"><span>Overview</span>What you’ll build</button><button class="step-link" data-step="1" aria-controls="step-1"><span>Setup</span>Setup</button><button class="step-link" data-step="2" aria-controls="step-2"><span>0–3 MIN</span>The app we’re fixing</button><button class="step-link" data-step="3" aria-controls="step-3"><span>3–8 MIN</span>Run the app</button><button class="step-link" data-step="4" aria-controls="step-4"><span>8–12 MIN</span>Ask for a plan</button><button class="step-link" data-step="5" aria-controls="step-5"><span>12–17 MIN</span>Read the skill</button><button class="step-link" data-step="6" aria-controls="step-6"><span>17–25 MIN</span>Start the workers</button><button class="step-link" data-step="7" aria-controls="step-7"><span>25–30 MIN</span>Compare the answers</button><button class="step-link" data-step="8" aria-controls="step-8"><span>30–37 MIN</span>Review and combine the fixes</button><button class="step-link" data-step="9" aria-controls="step-9"><span>37–40 MIN</span>Change one rule</button></aside><main><section id="step-0" class="step" data-label="Overview" tabindex="-1"><p class="step-meta">Overview</p><h1>What you’ll build</h1><p>Use two Antigravity workers to fix the registration counts in this app.</p>
 <div class="before-after">
 <figure><a href="codelab-assets/09-dashboard-before-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/09-dashboard-before-detail.png" alt="Before the fixes: the dashboard shows 0 seats left and 0 attendees"></a><figcaption><strong>Before</strong><span>0 seats left · 0 attendees</span></figcaption></figure>
@@ -13,15 +16,16 @@
 </div>
 
 <h3>Who does what</h3>
-<div class="agent-map" role="img" aria-label="The coordinator assigns separate tasks to the capacity and attendee workers. You review both fixes before the coordinator combines them.">
-<div class="map-node"><strong>Coordinator</strong><span>Assigns the tasks</span></div>
-<span class="map-arrow" aria-hidden="true">→</span>
+<div class="agent-map" role="img" aria-label="You give instructions to the orchestrator. The orchestrator assigns tasks to the workers. Workers report back to the orchestrator, which brings results to you for review and approval.">
+<div class="map-node map-user"><strong>You</strong><span>Give instructions</span><span>Review and approve</span></div>
+<div class="map-exchange" aria-hidden="true"><span class="to-next">Instructions</span><span class="to-prev">Results</span></div>
+<div class="map-node"><strong>Orchestrator</strong><span>Assigns tasks</span><span>Collects results</span></div>
+<div class="map-exchange" aria-hidden="true"><span class="to-next">Tasks</span><span class="to-prev">Tested fixes</span></div>
 <div class="map-workers"><div class="map-node"><strong>Capacity worker</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Attendee worker</strong><span>Counts unique emails</span></div></div>
-<span class="map-arrow" aria-hidden="true">→</span>
-<div class="map-node"><strong>You</strong><span>Review both fixes</span></div>
 </div>
 
-<p>After you approve the fixes, the coordinator combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.</p>
+<p>You tell the orchestrator what to do. The workers report back to it, and it brings the results to you. In the prompts below, we call this agent the <strong>coordinator</strong>.</p>
+<p>After you review the fixes and tell the coordinator to proceed, it combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.</p>
 <p>You’ll practise three things:</p>
 <ul>
 <li>Give agents separate tasks.</li>

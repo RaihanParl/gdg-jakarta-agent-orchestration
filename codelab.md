@@ -21,15 +21,17 @@ Use two Antigravity workers to fix the registration counts in this app.
 
 ### Who does what
 
-<div class="agent-map" role="img" aria-label="The coordinator assigns separate tasks to the capacity and attendee workers. You review both fixes before the coordinator combines them.">
-<div class="map-node"><strong>Coordinator</strong><span>Assigns the tasks</span></div>
-<span class="map-arrow" aria-hidden="true">→</span>
+<div class="agent-map" role="img" aria-label="You give instructions to the orchestrator. The orchestrator assigns tasks to the workers. Workers report back to the orchestrator, which brings results to you for review and approval.">
+<div class="map-node map-user"><strong>You</strong><span>Give instructions</span><span>Review and approve</span></div>
+<div class="map-exchange" aria-hidden="true"><span class="to-next">Instructions</span><span class="to-prev">Results</span></div>
+<div class="map-node"><strong>Orchestrator</strong><span>Assigns tasks</span><span>Collects results</span></div>
+<div class="map-exchange" aria-hidden="true"><span class="to-next">Tasks</span><span class="to-prev">Tested fixes</span></div>
 <div class="map-workers"><div class="map-node"><strong>Capacity worker</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Attendee worker</strong><span>Counts unique emails</span></div></div>
-<span class="map-arrow" aria-hidden="true">→</span>
-<div class="map-node"><strong>You</strong><span>Review both fixes</span></div>
 </div>
 
-After you approve the fixes, the coordinator combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.
+You tell the orchestrator what to do. The workers report back to it, and it brings the results to you. In the prompts below, we call this agent the **coordinator**.
+
+After you review the fixes and tell the coordinator to proceed, it combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.
 
 You’ll practise three things:
 
