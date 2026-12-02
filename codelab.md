@@ -17,9 +17,10 @@ Duration: 0:00
 
 <div class="mission">
 <p class="eyebrow">YOUR MISSION</p>
-<h2>Fix one registration backend. Lead two AI workers.</h2>
-<p>You are helping the GDG team answer two questions: <strong>How many seats are left?</strong> and <strong>How many different people registered?</strong> The starter gets these wrong. You will ask an Antigravity coordinator to assign two fixes to separate workers, review their results, then combine them.</p>
+<h2>Fix the registration dashboard with two AI workers.</h2>
+<p>You will run a registration dashboard in your browser, watch its broken counts, then refresh it after the agents fix the code. The GDG team needs two answers: <strong>How many seats are left?</strong> and <strong>How many different people registered?</strong> The starter gets these wrong. You will ask an Antigravity coordinator to assign two fixes to separate workers, review their results, then combine them.</p>
 <div class="outcomes"><div><span>STARTING DEMO</span><strong>0 seats left · 0 attendees</strong><small>11 tests: 3 pass, 8 fail</small></div><div><span>YOUR FINISHED RESULT</span><strong>4 seats left · 2 attendees</strong><small>11 tests: all passing</small></div></div>
+<p><strong>Start the frontend:</strong> run <code>npm run web</code> in your project root and open <strong>http://localhost:4173</strong>. Follow <a href="codelab.html#step-2">the dashboard setup step</a> for the full sequence.</p>
 <p><strong>You leave with:</strong> a visible registration dashboard backed by your fixed JavaScript code, experience coordinating agents, and an orchestration skill you can adapt to your own project.</p>
 </div>
 
@@ -124,15 +125,15 @@ The project includes a small registration dashboard. It imports the actual backe
 
 ### Your route through the lab
 
-1. **See the failures:** run the starter and launch one coordinator.
+1. **Open the dashboard:** run `npm run web`, see 0 seats / 0 attendees, then launch the coordinator.
 2. **Make a plan:** split seat counting and attendee counting into independent tasks.
 3. **Read the rules:** find how the skill controls ownership and result delivery.
 4. **Delegate:** the coordinator launches two workers and receives their READY messages.
 5. **Move context:** relay why 6 reserved seats can represent 2 attendees.
-6. **Review and combine:** inspect the worker commits, approve integration, and see 11 passing tests.
+6. **Review, combine, and refresh:** inspect the worker commits, approve integration, run all 11 tests, then refresh the dashboard to see 4 seats / 2 attendees.
 7. **Take it home:** change one coordination rule for your own workflow.
 
-You will fix a small event-registration backend for GDG Jakarta. One agent fixes capacity calculations while another fixes attendee deduplication. You coordinate their work, review the results, and then connect the reviewed functions in an event summary.
+Your visible deliverable is the GDG registration dashboard showing the correct results from its JavaScript backend. One agent fixes capacity calculations while another fixes attendee deduplication. You coordinate their work, review the results, and then connect the reviewed functions in an event summary.
 
 By the end, you can assign separate work to agents, relay a result between them, distinguish an agent's state from evidence of success, and adapt a reusable orchestration skill.
 
@@ -149,10 +150,10 @@ The coordinator implements the summary only after you request the integration ph
 
 **Checkpoint:** you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.
 
-## Start the project and inspect the baseline
+## Open the dashboard and start the coordinator
 Duration: 5:00
 
-<div class="step-brief"><p><strong>GOAL</strong> See the starting failures and open your coordinator.</p><p><strong>WHERE</strong> TERMINAL first; then Antigravity inside a Herdr pane.</p><p><strong>LOOK FOR</strong> 3 passing / 8 failing tests, a dashboard showing 0 / 0, then an Antigravity input prompt.</p></div>
+<div class="step-brief"><p><strong>GOAL</strong> Open the broken registration dashboard, see the failing tests, and start your coordinator.</p><p><strong>WHERE</strong> TERMINAL first; then Antigravity inside a Herdr pane.</p><p><strong>LOOK FOR</strong> 3 passing / 8 failing tests, a dashboard showing 0 / 0, then an Antigravity input prompt.</p></div>
 
 From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:
 
@@ -399,7 +400,7 @@ Inspect one pushed READY handoff. It should state the issue, worktree/branch, te
 
 **Checkpoint:** you can identify the message the coordinator relayed and explain why the second worker needed that context.
 
-## Review and integrate the result
+## Integrate fixes and refresh the dashboard
 Duration: 7:00
 
 <div class="step-brief"><p><strong>GOAL</strong> Accept the two fixes, then combine them into the summary.</p><p><strong>WHERE</strong> TERMINAL for your review; COORDINATOR CHAT for integration approval.</p><p><strong>LOOK FOR</strong> 11 passing tests and a refreshed dashboard with 4 remaining seats / 2 attendees.</p></div>
