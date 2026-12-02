@@ -43,6 +43,15 @@ The project implements a small event-registration calculation using synthetic da
 
 The first two tasks can run in parallel. The summary depends on both. Each worker commits only its assigned source file in its own worktree. You review those commits before the coordinator integrates them locally. The finished exercise should pass all 11 tests.
 
+## Full production skill bundles
+
+The complete skills from the speaker’s installed setup are included in [`skills/`](skills/README.md):
+
+- [`skills/herdr-orchestration/`](skills/herdr-orchestration/SKILL.md): full instructions, `agents/openai.yaml`, the native-event `notify-worker-stops.py` helper, and notifier tests.
+- [`skills/herdr/`](skills/herdr/SKILL.md): the paired Herdr instructions, `herdr-context.py` caller-recovery helper, and its regression tests.
+
+The lab uses the smaller `.agents/skills/herdr-orchestration/SKILL.md` adaptation. The production helpers are Linux/Codex-specific and are not started automatically for the Antigravity lab. Read the [runtime requirements and test commands](skills/README.md) before using them. The notifier subscribes to native events rather than polling worker status.
+
 ## Install the official Herdr skill
 
 From the cloned project root:

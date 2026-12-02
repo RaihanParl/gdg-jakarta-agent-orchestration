@@ -38,3 +38,9 @@ Resolve contract questions from the issue or ask the participant when the contra
 On READY, inspect the exact worker revision and evidence. Request scoped fixes if needed and obtain a fresh READY handoff for the new head. Do not weaken tests or discard unrelated changes. Once both fixes are ready, give the participant their commits and review instructions, then pause. Do not cherry-pick or implement summary until the participant requests integration.
 
 After that instruction, verify the reported heads still match, cherry-pick the two reviewed worker commits into the coordinator checkout, then edit only src/summary.js to reuse both helpers. Run summary tests, the complete suite, and the demo. Report the actual outcome and remaining limits. The participant owns final review and any summary commit. Preserve worker worktrees and existing panes. No automatic cleanup, remote issue closure, push, merge, or deployment is part of this lab.
+
+## Full installed skill bundle
+
+This is the workshop adaptation. The full installed orchestration skill is included at [skills/herdr-orchestration/SKILL.md](../../../skills/herdr-orchestration/SKILL.md), with its agents metadata, native-event stop notifier, and tests. Its paired [Herdr skill](../../../skills/herdr/SKILL.md) includes the Linux Codex caller-context helper and tests. Read [the runtime requirements](../../../skills/README.md) before using those production helpers. They are not automatically started by this Antigravity lab.
+
+The production notifier subscribes to native events; it is distinct from the polling loops prohibited above. Direct READY/BLOCKED handoffs remain the lab’s notification mechanism.

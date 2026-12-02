@@ -131,6 +131,15 @@ which come from herdr-orchestration. Show the worker assignment and
 return format you will use. Keep this plan-only.
 </code></pre>
 <p>Herdr provides the control surface. The skill tells the coordinator how to use it for this task. Separate conversations need explicit context handoffs.</p>
+<h3>A skill is a bundle, not just one Markdown file</h3>
+<p>Open <code>skills/herdr-orchestration/</code> in the project. This is the full installed production bundle, separate from the smaller lab adaptation:</p>
+<pre><code class="language-text">skills/herdr-orchestration/
+  SKILL.md
+  agents/openai.yaml
+  scripts/notify-worker-stops.py
+  scripts/test_notify_worker_stops.py
+</code></pre>
+<p>The paired <code>skills/herdr/</code> bundle includes <code>scripts/herdr-context.py</code> and its regression tests. The production notifier subscribes to native Herdr stop events and alerts a verified coordinator. It does not periodically scan worker status. Its caller-context dependency is Linux/Codex-specific, so this Antigravity lab keeps direct task handoffs and does not start the production notifier automatically. Read <code>skills/README.md</code> for the full setup and compatibility notes.</p>
 <p>If the skill does not appear, restart the coordinator from the repository after checking its path. You can also explicitly ask the agent to read the two <code>SKILL.md</code> files. Current Antigravity CLI versions expose skills as slash commands, but natural-language invocation keeps this exercise independent of command-menu changes.</p>
 <p><strong>Checkpoint:</strong> the worker assignment includes issue path, writable file, acceptance criteria, targeted test command, and expected response.</p>
 </section><section id="step-5" class="step" tabindex="-1"><p class="step-meta">Step 5 of 8 · 8 minutes</p><h1>Run two workers in parallel</h1><p>Paste this into the coordinator:</p>

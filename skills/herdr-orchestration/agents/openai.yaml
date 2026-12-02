@@ -1,0 +1,4 @@
+interface:
+  display_name: "Herdr Orchestration"
+  short_description: "Parallel Herdr teams with push-only coordination"
+  default_prompt: "Use $herdr-orchestration to execute this task list, grouped by the specified key, with isolated workers and push-only updates."

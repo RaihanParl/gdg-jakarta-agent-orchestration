@@ -167,6 +167,21 @@ return format you will use. Keep this plan-only.
 
 Herdr provides the control surface. The skill tells the coordinator how to use it for this task. Separate conversations need explicit context handoffs.
 
+### A skill is a bundle, not just one Markdown file
+
+Open `skills/herdr-orchestration/` in the project. This is the full installed production bundle, separate from the smaller lab adaptation:
+
+```text
+skills/herdr-orchestration/
+  SKILL.md
+  agents/openai.yaml
+  scripts/notify-worker-stops.py
+  scripts/test_notify_worker_stops.py
+```
+
+The paired `skills/herdr/` bundle includes `scripts/herdr-context.py` and its regression tests. The production notifier subscribes to native Herdr stop events and alerts a verified coordinator. It does not periodically scan worker status. Its caller-context dependency is Linux/Codex-specific, so this Antigravity lab keeps direct task handoffs and does not start the production notifier automatically. Read `skills/README.md` for the full setup and compatibility notes.
+
+
 If the skill does not appear, restart the coordinator from the repository after checking its path. You can also explicitly ask the agent to read the two `SKILL.md` files. Current Antigravity CLI versions expose skills as slash commands, but natural-language invocation keeps this exercise independent of command-menu changes.
 
 **Checkpoint:** the worker assignment includes issue path, writable file, acceptance criteria, targeted test command, and expected response.
