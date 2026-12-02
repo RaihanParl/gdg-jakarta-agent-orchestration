@@ -29,6 +29,6 @@ try {
   }
 } catch (error) {
   status.className = 'needs-fix';
-  status.textContent = 'The summary module could not load. Check src/summary.js, then refresh this page.';
+  status.textContent = 'Couldn’t calculate the summary. Check the error below, fix the code, then refresh.';
   document.querySelector('#json').textContent = `${error.name}: ${error.message}`;
 }

@@ -39,10 +39,10 @@ On READY, inspect the exact worker revision and evidence. Request scoped fixes i
 
 After that instruction, verify the reported heads still match, cherry-pick the two reviewed worker commits into the coordinator checkout, then edit only src/summary.js to reuse both helpers. Run summary tests, the complete suite, and the demo. Report the actual outcome and remaining limits. The participant owns final review and any summary commit. Preserve worker worktrees and existing panes. No automatic cleanup, remote issue closure, push, merge, or deployment is part of this lab.
 
+For this lab, each worker keeps exactly one unpublished commit directly on workshop-start. After a requested review fix, amend only that owned commit, rerun the targeted suite, and push a new READY SHA. After READY, leave files unchanged until a coordinator instruction. The coordinator/participant runs `npm run verify:handoff -- --worktree <worker-root> --file <assigned-source> --head <READY-SHA>` before accepting that commit. This verifies the linked repository, expected branch, complete diff, clean worktree, single base parent, reported head, and targeted tests.
+
 ## Full installed skill bundle
 
 This is the workshop adaptation. The full installed orchestration skill is included at [skills/herdr-orchestration/SKILL.md](../../../skills/herdr-orchestration/SKILL.md), with its agents metadata, native-event stop notifier, and tests. Its paired [Herdr skill](../../../skills/herdr/SKILL.md) includes the Linux Codex caller-context helper and tests. Read [the runtime requirements](../../../skills/README.md) before using those production helpers. They are not automatically started by this Antigravity lab.
 
 The production notifier subscribes to native events; it is distinct from the polling loops prohibited above. Direct READY/BLOCKED handoffs remain the lab’s notification mechanism.
-
-For this lab, each worker keeps exactly one unpublished commit directly on workshop-start. After a requested review fix, amend only that owned commit, rerun the targeted suite, and push a new READY SHA. After READY, leave files unchanged until a coordinator instruction. The coordinator/participant runs `npm run verify:handoff -- --worktree <worker-root> --file <assigned-source> --head <READY-SHA>` before accepting that commit. This verifies the linked repository, expected branch, complete diff, clean worktree, single base parent, reported head, and targeted tests.

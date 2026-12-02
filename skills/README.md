@@ -1,43 +1,32 @@
-# Full skills from the speaker’s always-on PC
+# Full skill bundles
 
-These are the complete maintained skill bundles copied from the installed Codex skills on the speaker’s always-on PC. They are separate from the smaller workshop adaptation automatically discovered under `.agents/skills/herdr-orchestration/`.
+These are copies of the skills installed on the speaker’s always-on PC on 2 December 2026. They include the scripts and tests, with installation paths made portable. The smaller skill used in the lab is in `.agents/skills/herdr-orchestration/`.
 
-```text
-skills/
-├── herdr-orchestration/
-│   ├── SKILL.md
-│   ├── agents/openai.yaml
-│   └── scripts/
-│       ├── notify-worker-stops.py
-│       └── test_notify_worker_stops.py
-└── herdr/
-    ├── SKILL.md
-    └── scripts/
-        ├── herdr-context.py
-        └── test_herdr_context.py
-```
+**The helpers below are optional and run with Codex on Linux. The Antigravity lab does not start them.**
 
-## What the scripts do
+## Files
 
-`notify-worker-stops.py` subscribes to real Herdr events for an explicitly supplied worker allowlist. It performs a single initial snapshot after subscription acknowledgement, forwards relevant stops to the verified coordinator, and suppresses repeated stopped-state notifications. It does not run a periodic status scanner. Its messages indicate a runtime stop, not successful task delivery.
+- `herdr-orchestration/SKILL.md`: instructions for coordinating workers.
+- `herdr-orchestration/agents/openai.yaml`: the skill’s name and prompt in the agent interface.
+- `herdr-orchestration/scripts/notify-worker-stops.py`: tells the coordinator when one of its workers stops. A stop notification does not mean the task succeeded.
+- `herdr/scripts/herdr-context.py`: finds and verifies the pane belonging to the current Codex session. The notifier imports this helper.
+- The `test_*.py` files: tests for those helpers.
 
-`herdr-context.py` recovers and verifies the Linux Codex caller’s pane context, preventing commands from using another conversation’s inherited pane. The stop notifier imports this helper from the installed `herdr` skill.
+The notifier listens to Herdr events rather than repeatedly checking status. It takes one initial snapshot after subscription, only watches the workers you list, and avoids repeating the same stop notification.
 
-`agents/openai.yaml` supplies the orchestration skill’s display name, description, and default prompt.
+## If you want to run the notifier
 
-## Runtime requirements
+You need Linux, Codex, and Herdr. The caller helper reads `/proc`, local Codex session state, and the Herdr socket.
 
-The notifier and caller-recovery helper are **Linux/Codex-specific**. Caller recovery reads Linux `/proc`, the local Codex conversation state, and the Herdr socket. These files do not make an Antigravity session into a Codex session, and installing them is not required for the Antigravity workshop lab.
+Install both skill folders in `${CODEX_HOME:-$HOME/.codex}/skills/`, keeping their names and scripts. Check an existing installation before replacing it. Running `herdr --skill` only prints instructions; it does not install these helper scripts.
 
-For Linux Codex use, install both complete skill directories into `${CODEX_HOME:-$HOME/.codex}/skills/`, retaining their directory names and scripts. Inspect an existing installation before replacing files. Merely running `herdr --skill` copies an instruction document; it does not install these custom helpers.
+The notifier expects `herdr/scripts/herdr-context.py` under that skills directory. Start it from the verified coordinator pane with the real IDs of workers you created. Keep its process handle and stderr, check for the `SUBSCRIBED` acknowledgement, and test a stop notification with an owned worker before relying on it. Stop the listener when your team finishes. Do not make up `HERDR_ENV` or borrow another conversation’s pane.
 
-The notifier expects the paired helper at `${CODEX_HOME:-$HOME/.codex}/skills/herdr/scripts/herdr-context.py`. Run it only from a verified coordinator context with actual owned workspace/pane IDs. Keep its process handle and stderr visible, verify the `SUBSCRIBED` acknowledgement, test delivery with an owned bootstrap stop, and stop your owned listener when the team finishes. Never use a made-up `HERDR_ENV` or another conversation’s pane.
+Workers still need to send their READY or BLOCKED messages. The notifier is an extra check for a worker that stops without replying.
 
-The full skill documents prefer native task messaging where available and otherwise use verified Herdr prompts. The workshop adaptation keeps direct pushed READY/BLOCKED handoffs and does not start this production notifier automatically.
+## Tests
 
-## Check the bundled code locally
-
-These checks use mocks and temporary fixtures. They do not connect to live Herdr or start agents:
+These tests use mocks and temporary files. They do not start agents or connect to live Herdr:
 
 ```bash
 python3 -B -m unittest discover -s skills/herdr/scripts -p 'test_*.py'
@@ -45,8 +34,8 @@ python3 -B -m unittest discover -s skills/herdr-orchestration/scripts -p 'test_*
 python3 -B skills/herdr-orchestration/scripts/notify-worker-stops.py --help
 ```
 
-## Source and changes
+## Copy details
 
-The installed bundles were inspected on 2 December 2026. The three runtime/regression Python files copied from the machine are unchanged. Only instruction-document installation paths were made portable and a project-specific QA link/evidence comment was generalized or removed. Additional notifier regression tests were added for this repository. Credentials, local worker preferences, cached caller bindings, bytecode, runtime logs, and project-specific private links are excluded.
+The original runtime scripts and caller-helper tests are unchanged. Additional notifier tests were added for this repository. Instruction paths were made portable, and a private project QA link and evidence comment were removed or generalized. Credentials, runtime logs, cached caller bindings, bytecode, and private links are excluded.
 
-An older public snapshot of the speaker’s skill has separate event-subscriber, recorder, and pinger scripts. It differs from this installed version. The current installed bundle above is the source used here; those older scripts are not silently mixed into it.
+An older public skill version has separate subscriber, recorder, and pinger scripts. It is different from this installed version. This bundle keeps the installed version’s files together.

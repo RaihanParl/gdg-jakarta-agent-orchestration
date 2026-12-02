@@ -115,7 +115,11 @@ git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md
 <p>In a second terminal tab, enter the same project folder and start the app:</p>
 <pre><code class="language-bash">npm run web
 </code></pre>
-<p>Open <strong><a href="http://localhost:4173">http://localhost:4173</a></strong>. You should see <strong>0 remaining seats</strong> and <strong>0 attendees</strong>. Leave this terminal running.</p>
+<p>Open the URL printed in the terminal, normally <strong><a href="http://localhost:4173">http://localhost:4173</a></strong>. You should see <strong>0 remaining seats</strong> and <strong>0 attendees</strong>. Leave this terminal running.</p>
+<p>If port 4173 is busy, stop the previous workshop server or run:</p>
+<pre><code class="language-bash">PORT=4174 npm run web
+</code></pre>
+<p>Open the new printed URL and use that browser tab for the rest of the lab.</p>
 <figure class="lesson-figure"><a href="codelab-assets/07-frontend-before.png" target="_blank" rel="noopener" aria-label="Enlarge the unfinished registration dashboard"><img src="codelab-assets/07-frontend-before.png" alt="Registration dashboard before fixes: 0 remaining seats, 0 unique attendees, amber warning and four booking records" loading="lazy"></a><figcaption>The app before the fixes: 0 remaining seats and 0 attendees. Click to enlarge.</figcaption></figure>
 
 <p>Back in your first terminal tab, start Herdr:</p>
@@ -225,15 +229,21 @@ Summarize those handoffs. Keep code unchanged and do not poll.
 <p>You should hear <strong>6 seats booked</strong>, <strong>4 seats left</strong>, and <strong>2 unique attendees</strong>. Ayu’s second booking uses another seat without adding another unique email.</p>
 <p>Check which information the coordinator passed to the attendee worker. This is how two separate agent conversations share the part of the task they need.</p>
 </section><section id="step-7" class="step" tabindex="-1"><p class="step-meta">Step 7 of 8 · 7 minutes</p><h1>Review and combine the fixes</h1><p>Open a third normal terminal tab in your original project folder. Leave the app server and Antigravity running.</p>
-<p>Read the two diffs and verify each worker’s result:</p>
-<pre><code class="language-bash">git -C ../gdg-capacity show --stat HEAD
-git -C ../gdg-capacity show HEAD -- src/capacity.js
-npm run verify:handoff -- --worktree ../gdg-capacity --file src/capacity.js
-git -C ../gdg-attendees show --stat HEAD
-git -C ../gdg-attendees show HEAD -- src/attendees.js
-npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
+<p>Start with the capacity worker. Copy its commit ID from its READY message so you have it ready. Read the changes:</p>
+<pre><code class="language-bash">git --no-pager -C ../gdg-capacity show --stat HEAD
+git --no-pager -C ../gdg-capacity show HEAD -- src/capacity.js
 </code></pre>
-<p>Each verifier asks for the commit SHA from that worker’s READY message. Paste your own worker’s ID, not the one in a screenshot. If verification fails, stop and ask the worker for a correction and a fresh READY message.</p>
+<p>Run this command on its own. When asked, paste that capacity commit ID:</p>
+<pre><code class="language-bash">npm run verify:handoff -- --worktree ../gdg-capacity --file src/capacity.js
+</code></pre>
+<p>Now copy the attendee worker’s commit ID from its READY message and read its changes:</p>
+<pre><code class="language-bash">git --no-pager -C ../gdg-attendees show --stat HEAD
+git --no-pager -C ../gdg-attendees show HEAD -- src/attendees.js
+</code></pre>
+<p>Run its verifier separately, then paste the attendee commit ID when asked:</p>
+<pre><code class="language-bash">npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
+</code></pre>
+<p>Use your own worker IDs, not the ones in screenshots. If verification fails, stop and ask the worker for a correction and a fresh READY message.</p>
 <p>Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.</p>
 <p>Once you accept both fixes:</p>
 <p>Paste into the Antigravity coordinator:</p>
@@ -262,10 +272,10 @@ git diff -- src/summary.js
 </code></pre>
 <figure class="lesson-figure"><a href="codelab-assets/06-final.png" target="_blank" rel="noopener" aria-label="Enlarge Final independent test and demo output"><img src="codelab-assets/06-final.png" alt="Final independent test and demo output" loading="lazy"></a><figcaption>All 11 tests pass after integration. Click to enlarge.</figcaption></figure>
 
-<p>Now return to <strong><a href="http://localhost:4173">http://localhost:4173</a></strong> and click <strong>Refresh current code</strong>. You should see <strong>4 remaining seats</strong>, <strong>2 attendees</strong>, and four available seat blocks.</p>
+<p>Now return to the dashboard tab you opened earlier and click <strong>Refresh current code</strong>. You should see <strong>4 remaining seats</strong>, <strong>2 attendees</strong>, and four available seat blocks.</p>
 <figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption>The app after the fixes: 4 remaining seats and 2 attendees. Click to enlarge.</figcaption></figure>
 
-<p>If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers. If port 4173 is busy, stop the previous workshop server or choose another port with <code>PORT</code>.</p>
+<p>If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.</p>
 <p>Read <code>src/summary.js</code>: it should import both helpers. The diff from <code>workshop-start</code> should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub.</p>
 </section><section id="step-8" class="step" tabindex="-1"><p class="step-meta">Step 8 of 8 · 3 minutes</p><h1>Change one rule</h1><p>Add one rule to <code>.agents/skills/herdr-orchestration/SKILL.md</code> that would help in your own project. For example: “Include the command used to reproduce the bug in every READY message.”</p>
 <p>Ask the coordinator how that changes its next assignment. You don’t need to start another worker.</p>

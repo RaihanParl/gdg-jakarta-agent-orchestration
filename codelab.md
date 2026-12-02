@@ -128,7 +128,15 @@ In a second terminal tab, enter the same project folder and start the app:
 npm run web
 ```
 
-Open **http://localhost:4173**. You should see **0 remaining seats** and **0 attendees**. Leave this terminal running.
+Open the URL printed in the terminal, normally **http://localhost:4173**. You should see **0 remaining seats** and **0 attendees**. Leave this terminal running.
+
+If port 4173 is busy, stop the previous workshop server or run:
+
+```bash
+PORT=4174 npm run web
+```
+
+Open the new printed URL and use that browser tab for the rest of the lab.
 
 <figure class="lesson-figure"><a href="codelab-assets/07-frontend-before.png" target="_blank" rel="noopener" aria-label="Enlarge the unfinished registration dashboard"><img src="codelab-assets/07-frontend-before.png" alt="Registration dashboard before fixes: 0 remaining seats, 0 unique attendees, amber warning and four booking records" loading="lazy"></a><figcaption>The app before the fixes: 0 remaining seats and 0 attendees. Click to enlarge.</figcaption></figure>
 
@@ -271,18 +279,33 @@ Duration: 7:00
 
 Open a third normal terminal tab in your original project folder. Leave the app server and Antigravity running.
 
-Read the two diffs and verify each worker’s result:
+Start with the capacity worker. Copy its commit ID from its READY message so you have it ready. Read the changes:
 
 ```bash
-git -C ../gdg-capacity show --stat HEAD
-git -C ../gdg-capacity show HEAD -- src/capacity.js
+git --no-pager -C ../gdg-capacity show --stat HEAD
+git --no-pager -C ../gdg-capacity show HEAD -- src/capacity.js
+```
+
+Run this command on its own. When asked, paste that capacity commit ID:
+
+```bash
 npm run verify:handoff -- --worktree ../gdg-capacity --file src/capacity.js
-git -C ../gdg-attendees show --stat HEAD
-git -C ../gdg-attendees show HEAD -- src/attendees.js
+```
+
+Now copy the attendee worker’s commit ID from its READY message and read its changes:
+
+```bash
+git --no-pager -C ../gdg-attendees show --stat HEAD
+git --no-pager -C ../gdg-attendees show HEAD -- src/attendees.js
+```
+
+Run its verifier separately, then paste the attendee commit ID when asked:
+
+```bash
 npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
 ```
 
-Each verifier asks for the commit SHA from that worker’s READY message. Paste your own worker’s ID, not the one in a screenshot. If verification fails, stop and ask the worker for a correction and a fresh READY message.
+Use your own worker IDs, not the ones in screenshots. If verification fails, stop and ask the worker for a correction and a fresh READY message.
 
 Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.
 
@@ -324,11 +347,11 @@ Expect **11 passing tests** and this output:
 
 <figure class="lesson-figure"><a href="codelab-assets/06-final.png" target="_blank" rel="noopener" aria-label="Enlarge Final independent test and demo output"><img src="codelab-assets/06-final.png" alt="Final independent test and demo output" loading="lazy"></a><figcaption>All 11 tests pass after integration. Click to enlarge.</figcaption></figure>
 
-Now return to **http://localhost:4173** and click **Refresh current code**. You should see **4 remaining seats**, **2 attendees**, and four available seat blocks.
+Now return to the dashboard tab you opened earlier and click **Refresh current code**. You should see **4 remaining seats**, **2 attendees**, and four available seat blocks.
 
 <figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption>The app after the fixes: 4 remaining seats and 2 attendees. Click to enlarge.</figcaption></figure>
 
-If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers. If port 4173 is busy, stop the previous workshop server or choose another port with `PORT`.
+If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.
 
 Read `src/summary.js`: it should import both helpers. The diff from `workshop-start` should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub.
 
