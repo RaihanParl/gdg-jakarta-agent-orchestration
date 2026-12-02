@@ -5,7 +5,9 @@
 <p>You should be comfortable opening a terminal, reading JavaScript, and inspecting a Git diff. Use macOS or Linux for the commands below, or an instructor-tested WSL environment on Windows. Native PowerShell needs different shell syntax.</p>
 <p>Install Node.js 22 or newer, Git, Herdr TUI, and the <strong>Antigravity CLI</strong> before arriving. The Antigravity desktop app alone does not provide the terminal sessions used in this lab. Follow the official <a href="https://antigravity.google/docs/getting-started?tab=cli">Antigravity quickstart</a> and <a href="https://herdr.dev/tui/docs/install/">Herdr install guide</a>. Sign in to Antigravity, select a Gemini model available to your account, and successfully complete a small test prompt. You need network access and sufficient agent quota for one coordinator and two worker sessions. No Google Cloud project or deployment is required.</p>
 <p>Clone the unfinished workshop starter into a fresh directory:</p>
-<pre><code class="language-bash">git clone https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git
+<pre><code class="language-bash">mkdir gdg-workshop-attempt-01 &amp;&amp;
+cd gdg-workshop-attempt-01 &amp;&amp;
+git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &amp;&amp;
 cd gdg-jakarta-agent-orchestration
 </code></pre>
 <p>This repository contains the unfinished project and the codelab. It has no facilitator solutions. Keep your workshop changes local.</p>
@@ -15,12 +17,18 @@ git --version
 herdr --version
 agy --help
 </code></pre>
+<p>Before the workshop, confirm Git can create a local commit with your preferred identity:</p>
+<pre><code class="language-bash">git var GIT_AUTHOR_IDENT &amp;&amp; git var GIT_COMMITTER_IDENT
+</code></pre>
+<p>If either command fails, configure your preferred <code>user.name</code> and <code>user.email</code> in this project, then repeat the check. Use your own author identity, including a GitHub noreply email if preferred. Finish this before the timed lab.</p>
+<p>Use a new outer directory for every attempt or pair: both sibling worker worktrees will be created inside it. If <code>gdg-workshop-attempt-01</code> already exists, choose a new unused name. Do not reuse an existing worker directory.</p>
 <p>Install the release-matched official Herdr skill into this project:</p>
-<pre><code class="language-bash">mkdir -p .agents/skills/herdr
-herdr --skill &gt; .agents/skills/herdr/SKILL.md
+<pre><code class="language-bash">mkdir -p .agents/skills/herdr &amp;&amp;
+herdr --skill &gt; .agents/skills/herdr/SKILL.md &amp;&amp;
+test -s .agents/skills/herdr/SKILL.md
 </code></pre>
 <p>The custom <code>.agents/skills/herdr-orchestration/SKILL.md</code> is already in the repository. The official Herdr skill supplies tool mechanics. The custom skill supplies this workshop&#39;s coordination policy. See <a href="https://herdr.dev/tui/docs/agent-skill/">Herdr skill documentation</a> and <a href="https://antigravity.google/docs/skills">Antigravity skills</a>.</p>
-<p><strong>Ready check:</strong> <code>agy</code> opens, you can get a response using Gemini, and both skill files exist. Exit the test agent before beginning the lab. If setup is incomplete, pair with a prepared attendee so you can still practise coordination within the time limit.</p>
+<p><strong>Ready check:</strong> <code>agy</code> opens, you can get a response using Gemini, and both skill files are nonempty. Stop and fix any failed setup command before proceeding. Exit the test agent before beginning the lab. If setup is incomplete, pair with a prepared attendee so you can still practise coordination within the time limit.</p>
 </section><section id="step-1" class="step" tabindex="-1"><p class="step-meta">Step 1 of 8 · 3 minutes</p><h1>What you will build</h1><p>You will fix a small event-registration backend for GDG Jakarta. One agent fixes capacity calculations while another fixes attendee deduplication. You coordinate their work, review the results, and then connect the reviewed functions in an event summary.</p>
 <p>By the end, you can assign separate work to agents, relay a result between them, distinguish an agent&#39;s state from evidence of success, and adapt a reusable orchestration skill.</p>
 <h3>The roles</h3>
@@ -51,23 +59,28 @@ herdr --skill &gt; .agents/skills/herdr/SKILL.md
 <p>The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow on the speaker’s always-on PC, without requiring remote infrastructure.</p>
 <p><strong>Checkpoint:</strong> you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.</p>
 </section><section id="step-2" class="step" tabindex="-1"><p class="step-meta">Step 2 of 8 · 5 minutes</p><h1>Start the project and inspect the baseline</h1><p>From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:</p>
-<pre><code class="language-bash">git switch -c workshop/local
-git add .agents/skills/herdr/SKILL.md
-git commit -m &quot;Install release-matched Herdr skill for workshop&quot;
-git tag workshop-start
-npm test
+<pre><code class="language-bash">git switch -c workshop/local &amp;&amp;
+git add .agents/skills/herdr/SKILL.md &amp;&amp;
+git commit -m &quot;Install release-matched Herdr skill for workshop&quot; &amp;&amp;
+git tag workshop-start &amp;&amp;
+test &quot;$(git rev-parse workshop-start)&quot; = &quot;$(git rev-parse HEAD)&quot; &amp;&amp;
+git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md
 </code></pre>
 <p>The <code>workshop-start</code> tag is local to your fresh clone. Leave it on this starting revision. Do not force-update an existing tag or reuse a previous participant run; use a fresh clone instead.</p>
+<p>Stop if the Git block reports any error. Do not create worker worktrees until the tag equals the current HEAD and <code>git cat-file</code> confirms the official Herdr skill exists in that baseline. Do not force-update an existing tag; use a fresh copy or clone for a new participant run.</p>
+<p>After those Git checks succeed, run the intentionally failing baseline:</p>
+<pre><code class="language-bash">npm test
+</code></pre>
 <p>Git needs your name and email configured. If the commit asks for them, set your preferred identity locally in this new repository and repeat the commit. There are no package dependencies, so <code>npm install</code> is unnecessary.</p>
 <p><strong>Expected baseline: 11 tests, 3 passing and 8 failing.</strong> These failures are the backlog, not setup problems. The starter&#39;s demo returns zero values until you complete the lab.</p>
 <p>Start Herdr:</p>
 <pre><code class="language-bash">herdr
 </code></pre>
-<p>If Herdr attaches to an existing session, open a fresh shell pane for this lab and enter the extracted <code>starter</code> directory there. Before launching the coordinator, check in that pane:</p>
+<p>If Herdr attaches to an existing session, open a fresh shell pane for this lab and enter the cloned repository directory there. Before launching the coordinator, check in that pane:</p>
 <pre><code class="language-bash">pwd
 printenv HERDR_ENV
 herdr --help
-herdr agent
+herdr agent start --help
 </code></pre>
 <p><code>pwd</code> must show your workshop repository and <code>HERDR_ENV</code> must be <code>1</code>. Use this shell for the coordinator:</p>
 <pre><code class="language-bash">agy
@@ -115,10 +128,10 @@ Do not start agents or edit files yet.
 </section><section id="step-4" class="step" tabindex="-1"><p class="step-meta">Step 4 of 8 · 5 minutes</p><h1>Inspect the orchestration skill</h1><p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Its frontmatter makes the skill discoverable:</p>
 <pre><code class="language-yaml">---
 name: herdr-orchestration
-description: Coordinate the GDG workshop backlog through named Antigravity agents in Herdr. Use when assigned the coordinator role for the capacity and attendee issues. Worker tasks do not activate this skill.
+description: Coordinate the GDG workshop backlog through isolated Antigravity workers in Herdr and direct pushed handoffs. Use when assigned the coordinator role for the capacity and attendee issues. Worker assignments do not activate this skill.
 ---
 </code></pre>
-<p>Read the delegation, communication, and review sections. Find the instructions that:</p>
+<p>Read the Establish push delivery, Isolate and dispatch, Handoffs, and Review and integrate sections. Find the instructions that:</p>
 <ol>
 <li>Verify a worker bootstrap receipt before launching the rest of the team.</li>
 <li>Give coding workers separate branches and worktrees.</li>
@@ -187,11 +200,12 @@ Summarize those handoffs. Keep code unchanged and do not poll.
 </section><section id="step-7" class="step" tabindex="-1"><p class="step-meta">Step 7 of 8 · 7 minutes</p><h1>Review and integrate the result</h1><p>From a shell in the coordinator checkout, review the two worker commits and run their targeted checks:</p>
 <pre><code class="language-bash">git -C ../gdg-capacity show --stat HEAD
 git -C ../gdg-capacity show HEAD -- src/capacity.js
-(cd ../gdg-capacity &amp;&amp; npm run test:capacity)
+npm run verify:handoff -- --worktree ../gdg-capacity --file src/capacity.js
 git -C ../gdg-attendees show --stat HEAD
 git -C ../gdg-attendees show HEAD -- src/attendees.js
-(cd ../gdg-attendees &amp;&amp; npm run test:attendees)
+npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
 </code></pre>
+<p>Each verifier asks you to paste the SHA from that worker’s READY message. It rejects a dirty worktree, a different repository or branch, a different head, multiple commits or merge parents, an out-of-scope file, or failing targeted tests. The agent uses the same command with <code>--head</code> set to the actual reported SHA. Stop on any rejected handoff.</p>
 <p>Compare the current worker heads with the SHAs in the READY handoffs. Each commit should change only its assigned source file. Read the code and confirm the input arrays stay intact, cancelled registrations have no effect, and capacity counts seats rather than unique emails. If another file changed, ask why before accepting it. Do not automatically discard unfamiliar changes.</p>
 <p>When you accept both fixes, send the coordinator:</p>
 <pre><code class="language-text">I reviewed both worker commits and their targeted tests.

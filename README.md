@@ -11,14 +11,18 @@ A GDG Jakarta workshop starter for coordinating Google Antigravity CLI agents wi
 Install Node.js 22+, Git, Herdr TUI, and Antigravity CLI. Sign in to Antigravity and verify a Gemini prompt works before attending. There are no npm dependencies to install.
 
 ```bash
-git clone https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git
+mkdir gdg-workshop-attempt-01 &&
+cd gdg-workshop-attempt-01 &&
+git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &&
 cd gdg-jakarta-agent-orchestration
 npm test
 ```
 
+Use a new outer attempt folder for each run or pair. If that name already exists, choose another unused name.
+
 The nonzero exit from `npm test` is expected at the starting point. Read the failures as your workshop backlog.
 
-Open **[codelab.html](codelab.html)** from the cloned folder in your browser, or read **[codelab.md](codelab.md)** directly on GitHub. The HTML guide runs locally without a server. GitHub's file view displays its source, so clone before opening it.
+Open **[codelab.html](codelab.html)** from the cloned folder in your browser, or read **[codelab.md](codelab.md)** directly on GitHub. You have already cloned the project: skip the codelab’s clone block and continue at “From the cloned repository root, check”. The HTML guide runs locally without a server. GitHub's file view displays its source, so clone before opening it.
 
 ## What you will learn
 
@@ -57,11 +61,12 @@ The lab uses the smaller `.agents/skills/herdr-orchestration/SKILL.md` adaptatio
 From the cloned project root:
 
 ```bash
-mkdir -p .agents/skills/herdr
-herdr --skill > .agents/skills/herdr/SKILL.md
+mkdir -p .agents/skills/herdr &&
+herdr --skill > .agents/skills/herdr/SKILL.md &&
+test -s .agents/skills/herdr/SKILL.md
 ```
 
-The workshop's custom `.agents/skills/herdr-orchestration/SKILL.md` is already included. Follow the codelab to create your local baseline branch and tag after installing the official release-matched skill. The local commit ensures worker worktrees also have that skill.
+The workshop's custom `.agents/skills/herdr-orchestration/SKILL.md` is already included. Follow the codelab to create your local baseline branch and tag after installing the official release-matched skill. The local commit ensures worker worktrees also have that skill. Complete the Git identity check in prework; the codelab then verifies the baseline tag points to HEAD and contains the official skill before launching workers.
 
 Run the coordinator inside a real Herdr pane in this repository, using Antigravity CLI with a Gemini model available to your account. The lab explicitly requests two worker sessions and isolated local worktrees. It does not require remote pushes, PRs, GitHub issue updates, deployment, or a Google Cloud project.
 
