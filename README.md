@@ -1,5 +1,7 @@
 # One Developer. One Month. A Thousand Deliveries.
 
+Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day
+
 A GDG Jakarta workshop starter for coordinating Google Antigravity CLI agents with Herdr and a reusable orchestration skill.
 
 **This is the unfinished starting project.** It contains intentional bugs. A fresh checkout runs 11 tests: **3 pass and 8 fail**. Participants fix the project during the workshop. Facilitator solutions are not included.
@@ -71,3 +73,9 @@ The initial demo prints unfinished zero values. Completing the exercise produces
 - [Antigravity CLI quickstart](https://antigravity.google/docs/getting-started?tab=cli)
 - [Herdr agent automation](https://herdr.dev/tui/docs/agent-automation/)
 - [RaihanParl's public skills](https://github.com/RaihanParl/ai-skill)
+
+## Speaker
+
+**Raihan Parlaungan — Senior Software Engineer at Indivara.**
+
+8+ years of engineering experience spanning production systems, engineering leadership, data platforms, and backend/cloud mentoring.

@@ -7,6 +7,8 @@ environments: Web
 
 # One Developer. One Month. A Thousand Deliveries.
 
+Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day
+
 ## Before the workshop
 Duration: 0:00
 
