@@ -9,16 +9,38 @@ environments: Web
 
 Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day
 
-## Before you start
+## What you’ll build
 Duration: 0:00
 
-We’re fixing a small event-registration app. It currently shows **0 seats left** and **0 attendees**. By the end, it should show **4 seats left**, **2 attendees**, and pass all 11 tests.
+Use two Antigravity workers to fix the registration counts in this app.
 
-You’ll use Antigravity with Gemini to run one coordinator and two coding workers. Herdr keeps them in separate terminal panes and lets them send messages to each other. You’ll review what they produce before combining the changes.
+<div class="before-after">
+<figure><a href="codelab-assets/09-dashboard-before-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/09-dashboard-before-detail.png" alt="Before the fixes: the dashboard shows 0 seats left and 0 attendees"></a><figcaption><strong>Before</strong><span>0 seats left · 0 attendees</span></figcaption></figure>
+<figure><a href="codelab-assets/10-dashboard-after-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/10-dashboard-after-detail.png" alt="After the fixes: the dashboard shows 4 seats left and 2 attendees"></a><figcaption><strong>After</strong><span>4 seats left · 2 attendees</span></figcaption></figure>
+</div>
 
-The session is 15 minutes of introduction, 40 minutes of hands-on work, and 5 minutes of questions. The guide is in English; the session is delivered in Indonesian.
+### Who does what
 
-### Setup
+<div class="agent-map" role="img" aria-label="The coordinator assigns separate tasks to the capacity and attendee workers. You review both fixes before the coordinator combines them.">
+<div class="map-node"><strong>Coordinator</strong><span>Assigns the tasks</span></div>
+<span class="map-arrow" aria-hidden="true">→</span>
+<div class="map-workers"><div class="map-node"><strong>Capacity worker</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Attendee worker</strong><span>Counts unique emails</span></div></div>
+<span class="map-arrow" aria-hidden="true">→</span>
+<div class="map-node"><strong>You</strong><span>Review both fixes</span></div>
+</div>
+
+After you approve the fixes, the coordinator combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.
+
+You’ll practise three things:
+
+- Give agents separate tasks.
+- Pass information from one agent to another.
+- Review their changes before combining them.
+
+Next: set up the tools and get the starter project. The session has 15 minutes of slides, 40 minutes of practice, and 5 minutes of questions. English guide, Indonesian delivery.
+
+## Setup
+Duration: 0:00
 
 Install these before the event:
 

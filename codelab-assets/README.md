@@ -6,3 +6,5 @@
 - `07` and `08`: browser screenshots of the starter and the reference implementation in a temporary checkout. Refreshing was checked against changed source files.
 
 The images do not include private transcripts, account details, or solution source files.
+
+`09-dashboard-before-detail.png` and `10-dashboard-after-detail.png` show just the app summary area from those same browser checks. They are used side by side on the overview page.

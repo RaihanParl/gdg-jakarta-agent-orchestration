@@ -3,11 +3,33 @@
 
 .mission{background:#edf5ff;border:1px solid #c4d9f4;border-radius:10px;padding:25px;margin:24px 0 30px}.mission .eyebrow{font-size:12px;color:#1757a2;letter-spacing:.12em;font-weight:750;margin:0 0 8px}.mission h2{font-size:30px;line-height:1.2;margin:0 0 18px}.mission p:last-child{margin-bottom:0}.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.outcomes>div{border:1px solid #d0deed;background:#fff;border-radius:7px;padding:17px}.outcomes span,.outcomes small{display:block;font-size:12px;color:#53677b}.outcomes strong{display:block;font-size:19px;line-height:1.4;margin:7px 0}.outcomes>div:last-child{border-color:#93bf9c;background:#f2fbf3}.step-brief{border-left:4px solid #1765c1;background:#f2f6fc;padding:16px 20px;margin:0 0 26px}.step-brief p{font-size:15px;line-height:1.6;margin:0 0 8px}.step-brief p:last-child{margin:0}.step-brief strong{display:inline-block;font-size:11px;letter-spacing:.06em;width:76px;color:#1757a2}.workflow{display:flex;gap:9px;align-items:center;margin:25px 0}.workflow>div{flex:1;background:#f3f7fb;border:1px solid #d5e0ec;border-radius:6px;padding:13px}.workflow b,.workflow span{display:block}.workflow b{font-size:14px}.workflow span{font-size:12px;line-height:1.4;color:#566b7d;margin-top:5px}.workflow i{color:#1765c1;font-style:normal}.lesson-figure{margin:30px 0;border:1px solid #dce4ec;border-radius:8px;overflow:hidden;background:#f7f9fc}.lesson-figure a{display:block}.lesson-figure img{display:block;width:100%;height:auto}.lesson-figure figcaption{padding:14px 18px;font-size:14px;color:#41566b;line-height:1.65}.lesson-figure figcaption span{display:block;font-size:12px;color:#1765c1;margin-top:5px}.optional{border:1px solid #d7e2ec;border-radius:6px;padding:16px 20px;margin:30px 0}.optional summary{cursor:pointer;font-weight:650;color:#1757a2}.optional[open] summary{margin-bottom:20px}@media(max-width:650px){.mission{padding:20px}.mission h2{font-size:26px}.outcomes{grid-template-columns:1fr}.workflow{flex-direction:column;align-items:stretch}.workflow i{align-self:center;transform:rotate(90deg)}.step-brief strong{display:block;width:auto;margin-bottom:2px}}@media print{.optional{display:block}.lesson-figure{break-inside:avoid}}
 
-</style></head><body><header><strong>One Developer. One Month. A Thousand Deliveries.</strong><p>Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day</p><p>40-minute codelab · GDG Jakarta</p></header><div class="shell"><aside aria-label="Codelab steps"><h2>Steps</h2><button class="step-link" data-step="0" aria-controls="step-0"><span>SETUP</span>Before you start</button><button class="step-link" data-step="1" aria-controls="step-1"><span>0–3 MIN</span>The app we’re fixing</button><button class="step-link" data-step="2" aria-controls="step-2"><span>3–8 MIN</span>Run the app</button><button class="step-link" data-step="3" aria-controls="step-3"><span>8–12 MIN</span>Ask for a plan</button><button class="step-link" data-step="4" aria-controls="step-4"><span>12–17 MIN</span>Read the skill</button><button class="step-link" data-step="5" aria-controls="step-5"><span>17–25 MIN</span>Start the workers</button><button class="step-link" data-step="6" aria-controls="step-6"><span>25–30 MIN</span>Compare the answers</button><button class="step-link" data-step="7" aria-controls="step-7"><span>30–37 MIN</span>Review and combine the fixes</button><button class="step-link" data-step="8" aria-controls="step-8"><span>37–40 MIN</span>Change one rule</button></aside><main><section id="step-0" class="step" tabindex="-1"><p class="step-meta">Setup</p><h1>Before you start</h1><p>We’re fixing a small event-registration app. It currently shows <strong>0 seats left</strong> and <strong>0 attendees</strong>. By the end, it should show <strong>4 seats left</strong>, <strong>2 attendees</strong>, and pass all 11 tests.</p>
-<p>You’ll use Antigravity with Gemini to run one coordinator and two coding workers. Herdr keeps them in separate terminal panes and lets them send messages to each other. You’ll review what they produce before combining the changes.</p>
-<p>The session is 15 minutes of introduction, 40 minutes of hands-on work, and 5 minutes of questions. The guide is in English; the session is delivered in Indonesian.</p>
-<h3>Setup</h3>
-<p>Install these before the event:</p>
+
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 28px}.before-after figure{margin:0;border:1px solid #d8e1e9;border-radius:7px;overflow:hidden;background:#f8fafc}.before-after a{display:block}.before-after img{display:block;width:100%;height:auto;object-fit:contain;background:#0b120f}.before-after figcaption{padding:13px 16px;font-size:14px;line-height:1.5}.before-after figcaption strong{display:block;font-size:16px}.before-after figcaption span{display:block;color:#526171;margin-top:3px}.agent-map{display:grid;grid-template-columns:1fr 26px 1.35fr 26px 1fr;align-items:center;gap:10px;margin:22px 0}.map-node{padding:16px;border:1px solid #cbd8e4;border-radius:6px;background:#f3f7fb;text-align:center}.map-node strong{display:block;font-size:15px}.map-node span{display:block;font-size:13px;color:#526171;margin-top:4px;line-height:1.45}.map-workers{display:grid;gap:10px}.map-workers .map-node{background:#f0f7ef;border-color:#c9dcc6}.map-arrow{text-align:center;font-size:24px;color:#527291}@media(max-width:650px){.before-after{grid-template-columns:1fr;gap:14px}.before-after img{height:auto}.agent-map{grid-template-columns:1fr;gap:7px}.map-workers{grid-template-columns:1fr 1fr;gap:8px}.map-node{padding:13px 10px}.map-node strong{font-size:14px}.map-arrow{transform:rotate(90deg);line-height:1}.map-node span{font-size:13px}}@media print{.before-after,.agent-map{break-inside:avoid}}
+
+</style></head><body><header><strong>One Developer. One Month. A Thousand Deliveries.</strong><p>Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day</p><p>40-minute codelab · GDG Jakarta</p></header><div class="shell"><aside aria-label="Codelab steps"><h2>Steps</h2><button class="step-link" data-step="0" aria-controls="step-0"><span>Overview</span>What you’ll build</button><button class="step-link" data-step="1" aria-controls="step-1"><span>Setup</span>Setup</button><button class="step-link" data-step="2" aria-controls="step-2"><span>0–3 MIN</span>The app we’re fixing</button><button class="step-link" data-step="3" aria-controls="step-3"><span>3–8 MIN</span>Run the app</button><button class="step-link" data-step="4" aria-controls="step-4"><span>8–12 MIN</span>Ask for a plan</button><button class="step-link" data-step="5" aria-controls="step-5"><span>12–17 MIN</span>Read the skill</button><button class="step-link" data-step="6" aria-controls="step-6"><span>17–25 MIN</span>Start the workers</button><button class="step-link" data-step="7" aria-controls="step-7"><span>25–30 MIN</span>Compare the answers</button><button class="step-link" data-step="8" aria-controls="step-8"><span>30–37 MIN</span>Review and combine the fixes</button><button class="step-link" data-step="9" aria-controls="step-9"><span>37–40 MIN</span>Change one rule</button></aside><main><section id="step-0" class="step" data-label="Overview" tabindex="-1"><p class="step-meta">Overview</p><h1>What you’ll build</h1><p>Use two Antigravity workers to fix the registration counts in this app.</p>
+<div class="before-after">
+<figure><a href="codelab-assets/09-dashboard-before-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/09-dashboard-before-detail.png" alt="Before the fixes: the dashboard shows 0 seats left and 0 attendees"></a><figcaption><strong>Before</strong><span>0 seats left · 0 attendees</span></figcaption></figure>
+<figure><a href="codelab-assets/10-dashboard-after-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/10-dashboard-after-detail.png" alt="After the fixes: the dashboard shows 4 seats left and 2 attendees"></a><figcaption><strong>After</strong><span>4 seats left · 2 attendees</span></figcaption></figure>
+</div>
+
+<h3>Who does what</h3>
+<div class="agent-map" role="img" aria-label="The coordinator assigns separate tasks to the capacity and attendee workers. You review both fixes before the coordinator combines them.">
+<div class="map-node"><strong>Coordinator</strong><span>Assigns the tasks</span></div>
+<span class="map-arrow" aria-hidden="true">→</span>
+<div class="map-workers"><div class="map-node"><strong>Capacity worker</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Attendee worker</strong><span>Counts unique emails</span></div></div>
+<span class="map-arrow" aria-hidden="true">→</span>
+<div class="map-node"><strong>You</strong><span>Review both fixes</span></div>
+</div>
+
+<p>After you approve the fixes, the coordinator combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.</p>
+<p>You’ll practise three things:</p>
+<ul>
+<li>Give agents separate tasks.</li>
+<li>Pass information from one agent to another.</li>
+<li>Review their changes before combining them.</li>
+</ul>
+<p>Next: set up the tools and get the starter project. The session has 15 minutes of slides, 40 minutes of practice, and 5 minutes of questions. English guide, Indonesian delivery.</p>
+</section><section id="step-1" class="step" data-label="Setup" tabindex="-1"><p class="step-meta">Setup</p><h1>Setup</h1><p>Install these before the event:</p>
 <ul>
 <li>Node.js 22 or newer and Git.</li>
 <li><a href="https://herdr.dev/tui/docs/install/">Herdr TUI</a>.</li>
@@ -39,7 +61,7 @@ test -s .agents/skills/herdr/SKILL.md
 </code></pre>
 <p>The workshop’s <code>herdr-orchestration</code> skill is already included. Herdr’s skill explains the commands; the workshop skill explains how to divide and review the work.</p>
 <p>Check that <code>agy</code> can answer a Gemini prompt, then exit that test session. Fix any setup errors before continuing. No <code>npm install</code> is needed.</p>
-</section><section id="step-1" class="step" tabindex="-1"><p class="step-meta">Step 1 of 8 · 3 minutes</p><h1>The app we’re fixing</h1><p>Open <code>fixtures/event.js</code>. There are 10 seats and four bookings:</p>
+</section><section id="step-2" class="step" data-label="1 / 8" tabindex="-1"><p class="step-meta">Step 1 / 8 · 3 minutes</p><h1>The app we’re fixing</h1><p>Open <code>fixtures/event.js</code>. There are 10 seats and four bookings:</p>
 <table>
 <thead>
 <tr>
@@ -97,7 +119,7 @@ test -s .agents/skills/herdr/SKILL.md
 </tbody></table>
 <p>The frontend is provided. It reads these functions, so the numbers on screen change when the code is fixed.</p>
 <p>You’ll type shell commands in a normal terminal and paste the supplied prompts into the Antigravity coordinator. A <strong>pane</strong> is one terminal area in Herdr. A <strong>worktree</strong> is a separate checkout for a worker. <strong>READY</strong> is the worker’s message with its commit ID and test result.</p>
-</section><section id="step-2" class="step" tabindex="-1"><p class="step-meta">Step 2 of 8 · 5 minutes</p><h1>Run the app</h1><p>First, save the starting point in Git:</p>
+</section><section id="step-3" class="step" data-label="2 / 8" tabindex="-1"><p class="step-meta">Step 2 / 8 · 5 minutes</p><h1>Run the app</h1><p>First, save the starting point in Git:</p>
 <pre><code class="language-bash">git switch -c workshop/local &amp;&amp;
 git add .agents/skills/herdr/SKILL.md &amp;&amp;
 git commit -m &quot;Install release-matched Herdr skill for workshop&quot; &amp;&amp;
@@ -138,7 +160,7 @@ herdr agent start --help
 <figure class="lesson-figure"><a href="codelab-assets/00-antigravity-input.png" target="_blank" rel="noopener" aria-label="Enlarge the Antigravity input screenshot"><img src="codelab-assets/00-antigravity-input.png" alt="Actual Antigravity CLI screen with a Gemini model selected and an empty greater-than input prompt between horizontal lines" loading="lazy"></a><figcaption>Paste the workshop prompts at the > input. Use a normal terminal for shell commands. Click to enlarge.</figcaption></figure>
 
 <p>Keep the dashboard and this guide open. You now have one terminal running the app and another running Herdr. You’ll open a third terminal for the review commands later.</p>
-</section><section id="step-3" class="step" tabindex="-1"><p class="step-meta">Step 3 of 8 · 4 minutes</p><h1>Ask for a plan</h1><p>Paste into the Antigravity coordinator:</p>
+</section><section id="step-4" class="step" data-label="3 / 8" tabindex="-1"><p class="step-meta">Step 3 / 8 · 4 minutes</p><h1>Ask for a plan</h1><p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Use the herdr-orchestration skill in plan-only mode.
 Read AGENTS.md and issues/01-capacity.md, issues/02-attendees.md,
 and issues/03-summary.md. Explain the dependencies, file ownership,
@@ -171,7 +193,7 @@ Do not start agents or edit files yet.
 </tr>
 </tbody></table>
 <p>If the plan gives both workers the same file or starts the summary early, ask the coordinator to correct it.</p>
-</section><section id="step-4" class="step" tabindex="-1"><p class="step-meta">Step 4 of 8 · 5 minutes</p><h1>Read the skill</h1><p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Find the rules that tell the coordinator to:</p>
+</section><section id="step-5" class="step" data-label="4 / 8" tabindex="-1"><p class="step-meta">Step 4 / 8 · 5 minutes</p><h1>Read the skill</h1><p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Find the rules that tell the coordinator to:</p>
 <ul>
 <li>Check that the first worker can reply before starting the second.</li>
 <li>Give each worker its own branch and worktree.</li>
@@ -186,7 +208,7 @@ return format you will use. Keep this plan-only.
 <figure class="lesson-figure"><a href="codelab-assets/02-skill.png" target="_blank" rel="noopener" aria-label="Enlarge Orchestration skill excerpt"><img src="codelab-assets/02-skill.png" alt="Orchestration skill excerpt" loading="lazy"></a><figcaption>The skill file contains the coordinator’s working rules. Click to enlarge.</figcaption></figure>
 
 <p>If the agent can’t find the skill, ask it to read the file at that path. Also check <code>.agents/skills/herdr/SKILL.md</code> exists and is not empty.</p>
-</section><section id="step-5" class="step" tabindex="-1"><p class="step-meta">Step 5 of 8 · 8 minutes</p><h1>Start the workers</h1><p>Paste into the Antigravity coordinator:</p>
+</section><section id="step-6" class="step" data-label="5 / 8" tabindex="-1"><p class="step-meta">Step 5 / 8 · 8 minutes</p><h1>Start the workers</h1><p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Execute the plan using herdr-orchestration and the official herdr skill.
 Verify this coordinator pane and workspace as the worker push target.
 Create two isolated worktrees from workshop-start:
@@ -214,7 +236,7 @@ then pause for my review. Do not integrate or implement issue 03 yet.
 
 <p>Each worker should pass <strong>4 tests</strong> in its own worktree. The original project still has 3 passing and 8 failing tests, and the dashboard still shows 0/0. We haven’t combined the fixes yet.</p>
 <p>The coordinator should wait for the workers to send messages. If a worker reports a problem, inspect that problem. Don’t add a status-checking loop or keep prompting it for updates.</p>
-</section><section id="step-6" class="step" tabindex="-1"><p class="step-meta">Step 6 of 8 · 5 minutes</p><h1>Compare the answers</h1><p>Ask the coordinator to pass a question between the workers:</p>
+</section><section id="step-7" class="step" data-label="6 / 8" tabindex="-1"><p class="step-meta">Step 6 / 8 · 5 minutes</p><h1>Compare the answers</h1><p>Ask the coordinator to pass a question between the workers:</p>
 <p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Relay a contract question to the capacity worker: should the repeated
 Ayu email reduce the reserved-seat total? Ask for the fixture&#39;s reserved
@@ -228,7 +250,7 @@ Summarize those handoffs. Keep code unchanged and do not poll.
 
 <p>You should hear <strong>6 seats booked</strong>, <strong>4 seats left</strong>, and <strong>2 unique attendees</strong>. Ayu’s second booking uses another seat without adding another unique email.</p>
 <p>Check which information the coordinator passed to the attendee worker. This is how two separate agent conversations share the part of the task they need.</p>
-</section><section id="step-7" class="step" tabindex="-1"><p class="step-meta">Step 7 of 8 · 7 minutes</p><h1>Review and combine the fixes</h1><p>Open a third normal terminal tab in your original project folder. Leave the app server and Antigravity running.</p>
+</section><section id="step-8" class="step" data-label="7 / 8" tabindex="-1"><p class="step-meta">Step 7 / 8 · 7 minutes</p><h1>Review and combine the fixes</h1><p>Open a third normal terminal tab in your original project folder. Leave the app server and Antigravity running.</p>
 <p>Start with the capacity worker. Copy its commit ID from its READY message so you have it ready. Read the changes:</p>
 <pre><code class="language-bash">git --no-pager -C ../gdg-capacity show --stat HEAD
 git --no-pager -C ../gdg-capacity show HEAD -- src/capacity.js
@@ -277,7 +299,7 @@ git diff -- src/summary.js
 
 <p>If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.</p>
 <p>Read <code>src/summary.js</code>: it should import both helpers. The diff from <code>workshop-start</code> should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub.</p>
-</section><section id="step-8" class="step" tabindex="-1"><p class="step-meta">Step 8 of 8 · 3 minutes</p><h1>Change one rule</h1><p>Add one rule to <code>.agents/skills/herdr-orchestration/SKILL.md</code> that would help in your own project. For example: “Include the command used to reproduce the bug in every READY message.”</p>
+</section><section id="step-9" class="step" data-label="8 / 8" tabindex="-1"><p class="step-meta">Step 8 / 8 · 3 minutes</p><h1>Change one rule</h1><p>Add one rule to <code>.agents/skills/herdr-orchestration/SKILL.md</code> that would help in your own project. For example: “Include the command used to reproduce the bug in every READY message.”</p>
 <p>Ask the coordinator how that changes its next assignment. You don’t need to start another worker.</p>
 <p>For the discussion: which task could run on its own, what information had to move between agents, and what did you check before accepting the code?</p>
 <details class="optional"><summary>More: the full skill bundle</summary>
@@ -298,5 +320,5 @@ git diff -- src/summary.js
 <li><a href="https://herdr.dev/tui/docs/">Herdr documentation</a></li>
 </ul>
 </section><nav class="controls" aria-label="Step navigation"><button id="prev">Previous</button><span id="position" aria-live="polite"></span><button class="next" id="next">Next step</button></nav><footer>GDG Jakarta · Antigravity + Herdr</footer></main></div><script>
-const sections=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.step-link')];let current=0;function show(i,focus=false){current=Math.max(0,Math.min(i,sections.length-1));sections.forEach((s,k)=>s.classList.toggle('active',k===current));links.forEach((b,k)=>{if(k===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===sections.length-1;document.querySelector('#position').textContent=current===0?'Setup':current+' / '+(sections.length-1);history.replaceState(null,'','#step-'+current);if(focus){sections[current].focus();window.scrollTo({top:0,behavior:'instant'})}}links.forEach((b,i)=>b.onclick=()=>show(i,true));document.querySelector('#prev').onclick=()=>show(current-1,true);document.querySelector('#next').onclick=()=>show(current+1,true);document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.setAttribute('aria-label','Copy code block');b.onclick=async()=>{const text=pre.querySelector('code').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error('copy');a.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{b.textContent='Select code to copy'}};pre.append(b)});const initial=Number(location.hash.replace('#step-',''));show(Number.isFinite(initial)?initial:0);
+const sections=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.step-link')];let current=0;function show(i,focus=false){current=Math.max(0,Math.min(i,sections.length-1));sections.forEach((s,k)=>s.classList.toggle('active',k===current));links.forEach((b,k)=>{if(k===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===sections.length-1;document.querySelector('#position').textContent=sections[current].dataset.label;history.replaceState(null,'','#step-'+current);if(focus){sections[current].focus();window.scrollTo({top:0,behavior:'instant'})}}links.forEach((b,i)=>b.onclick=()=>show(i,true));document.querySelector('#prev').onclick=()=>show(current-1,true);document.querySelector('#next').onclick=()=>show(current+1,true);document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.setAttribute('aria-label','Copy code block');b.onclick=async()=>{const text=pre.querySelector('code').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error('copy');a.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{b.textContent='Select code to copy'}};pre.append(b)});const initial=Number(location.hash.replace('#step-',''));show(Number.isFinite(initial)?initial:0);
 </script></body></html>
