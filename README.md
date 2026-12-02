@@ -78,4 +78,4 @@ The initial demo prints unfinished zero values. Completing the exercise produces
 
 **Raihan Parlaungan — Senior Software Engineer at Indivara.**
 
-8+ years of engineering experience spanning production systems, engineering leadership, data platforms, and backend/cloud mentoring.
+9+ years of engineering experience spanning production systems, engineering leadership, data platforms, and backend/cloud mentoring.
