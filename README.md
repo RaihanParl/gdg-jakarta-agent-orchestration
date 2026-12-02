@@ -22,7 +22,7 @@ Use a new outer attempt folder for each run or pair. If that name already exists
 
 The nonzero exit from `npm test` is expected at the starting point. Read the failures as your workshop backlog.
 
-Open **[codelab.html](codelab.html)** from the cloned folder in your browser, or read **[codelab.md](codelab.md)** directly on GitHub. You have already cloned the project: skip the codelab’s clone block and continue at “From the cloned repository root, check”. The HTML guide runs locally without a server. GitHub's file view displays its source, so clone before opening it.
+Open **[codelab.html](codelab.html)** from the cloned folder in your browser, or read **[codelab.md](codelab.md)** directly on GitHub. You have already cloned the project: skip the clone block under “Get the project” and continue with the tool checks. The HTML guide runs locally without a server. GitHub's file view displays its source, so clone before opening it.
 
 ## What you will learn
 

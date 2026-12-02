@@ -3,149 +3,101 @@
 
 .mission{background:#edf5ff;border:1px solid #c4d9f4;border-radius:10px;padding:25px;margin:24px 0 30px}.mission .eyebrow{font-size:12px;color:#1757a2;letter-spacing:.12em;font-weight:750;margin:0 0 8px}.mission h2{font-size:30px;line-height:1.2;margin:0 0 18px}.mission p:last-child{margin-bottom:0}.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.outcomes>div{border:1px solid #d0deed;background:#fff;border-radius:7px;padding:17px}.outcomes span,.outcomes small{display:block;font-size:12px;color:#53677b}.outcomes strong{display:block;font-size:19px;line-height:1.4;margin:7px 0}.outcomes>div:last-child{border-color:#93bf9c;background:#f2fbf3}.step-brief{border-left:4px solid #1765c1;background:#f2f6fc;padding:16px 20px;margin:0 0 26px}.step-brief p{font-size:15px;line-height:1.6;margin:0 0 8px}.step-brief p:last-child{margin:0}.step-brief strong{display:inline-block;font-size:11px;letter-spacing:.06em;width:76px;color:#1757a2}.workflow{display:flex;gap:9px;align-items:center;margin:25px 0}.workflow>div{flex:1;background:#f3f7fb;border:1px solid #d5e0ec;border-radius:6px;padding:13px}.workflow b,.workflow span{display:block}.workflow b{font-size:14px}.workflow span{font-size:12px;line-height:1.4;color:#566b7d;margin-top:5px}.workflow i{color:#1765c1;font-style:normal}.lesson-figure{margin:30px 0;border:1px solid #dce4ec;border-radius:8px;overflow:hidden;background:#f7f9fc}.lesson-figure a{display:block}.lesson-figure img{display:block;width:100%;height:auto}.lesson-figure figcaption{padding:14px 18px;font-size:14px;color:#41566b;line-height:1.65}.lesson-figure figcaption span{display:block;font-size:12px;color:#1765c1;margin-top:5px}.optional{border:1px solid #d7e2ec;border-radius:6px;padding:16px 20px;margin:30px 0}.optional summary{cursor:pointer;font-weight:650;color:#1757a2}.optional[open] summary{margin-bottom:20px}@media(max-width:650px){.mission{padding:20px}.mission h2{font-size:26px}.outcomes{grid-template-columns:1fr}.workflow{flex-direction:column;align-items:stretch}.workflow i{align-self:center;transform:rotate(90deg)}.step-brief strong{display:block;width:auto;margin-bottom:2px}}@media print{.optional{display:block}.lesson-figure{break-inside:avoid}}
 
-</style></head><body><header><strong>One Developer. One Month. A Thousand Deliveries.</strong><p>Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day</p><p>40-minute codelab · GDG Jakarta</p></header><div class="shell"><aside aria-label="Codelab steps"><h2>WORKSHOP GUIDE</h2><button class="step-link" data-step="0" aria-controls="step-0"><span>PREWORK</span>Start here: your mission and setup</button><button class="step-link" data-step="1" aria-controls="step-1"><span>0–3 MIN</span>What you will build</button><button class="step-link" data-step="2" aria-controls="step-2"><span>3–8 MIN</span>Open the dashboard and start the coordinator</button><button class="step-link" data-step="3" aria-controls="step-3"><span>8–12 MIN</span>Plan the backlog</button><button class="step-link" data-step="4" aria-controls="step-4"><span>12–17 MIN</span>Inspect the orchestration skill</button><button class="step-link" data-step="5" aria-controls="step-5"><span>17–25 MIN</span>Run two workers in parallel</button><button class="step-link" data-step="6" aria-controls="step-6"><span>25–30 MIN</span>Relay context between agents</button><button class="step-link" data-step="7" aria-controls="step-7"><span>30–37 MIN</span>Integrate fixes and refresh the dashboard</button><button class="step-link" data-step="8" aria-controls="step-8"><span>37–40 MIN</span>Adapt the skill for your own project</button></aside><main><section id="step-0" class="step" tabindex="-1"><p class="step-meta">Before the event</p><h1>Start here: your mission and setup</h1><div class="step-brief"><p><strong>GOAL</strong> Install the tools, test Antigravity with Gemini, and prepare a fresh starter project before the workshop.</p><p><strong>WHERE</strong> Read this page; run prework commands in your TERMINAL.</p><p><strong>LOOK FOR</strong> A working Gemini prompt and a fresh unfinished project.</p></div>
-
-
-<div class="mission">
-<p class="eyebrow">YOUR MISSION</p>
-<h2>Fix the registration dashboard with two AI workers.</h2>
-<p>You will run a registration dashboard in your browser, watch its broken counts, then refresh it after the agents fix the code. The GDG team needs two answers: <strong>How many seats are left?</strong> and <strong>How many different people registered?</strong> The starter gets these wrong. You will ask an Antigravity coordinator to assign two fixes to separate workers, review their results, then combine them.</p>
-<div class="outcomes"><div><span>STARTING DEMO</span><strong>0 seats left · 0 attendees</strong><small>11 tests: 3 pass, 8 fail</small></div><div><span>YOUR FINISHED RESULT</span><strong>4 seats left · 2 attendees</strong><small>11 tests: all passing</small></div></div>
-<p><strong>Start the frontend:</strong> run <code>npm run web</code> in your project root and open <strong>http://localhost:4173</strong>. Follow <a href="codelab.html#step-2">the dashboard setup step</a> for the full sequence.</p>
-<p><strong>You leave with:</strong> a visible registration dashboard backed by your fixed JavaScript code, experience coordinating agents, and an orchestration skill you can adapt to your own project.</p>
-</div>
-
-<h3>The workflow you will practise</h3>
-<div class="workflow" aria-label="You brief the coordinator, which delegates to capacity and attendee workers, then integrates after your review"><div><b>1. You</b><span>Choose the work</span></div><i aria-hidden="true">→</i><div><b>2. Coordinator</b><span>Assigns and relays</span></div><i aria-hidden="true">→</i><div><b>3. Two workers</b><span>Fix separate files</span></div><i aria-hidden="true">→</i><div><b>4. You review</b><span>Then integrate</span></div></div>
-
-<p><strong>What the tools do:</strong> Antigravity CLI runs the AI conversations with Gemini. Herdr keeps those conversations in separate terminal panes and lets them send messages to each other. The orchestration skill is the coordinator’s reusable set of instructions: who owns each file, how to report results, and when to ask for your review.</p>
-<p><strong>Your job during the lab:</strong> paste the supplied prompts into the coordinator, watch the workers, read their evidence, and decide when to integrate. The coordinator creates and briefs the workers for you.</p>
-<h3>Know where to type</h3>
-<table>
-<thead>
-<tr>
-<th>Label in this guide</th>
-<th>Where it goes</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>TERMINAL</strong></td>
-<td>Your normal shell prompt, for commands such as <code>git</code> and <code>npm test</code></td>
-</tr>
-<tr>
-<td><strong>COORDINATOR CHAT</strong></td>
-<td>The Antigravity input inside Herdr, for the supplied English prompts</td>
-</tr>
-<tr>
-<td><strong>EDITOR</strong></td>
-<td>Open the named file in your usual code editor</td>
-</tr>
-</tbody></table>
-<p>A <strong>pane</strong> is one terminal area in Herdr. A <strong>worktree</strong> is a separate checkout so a worker can edit its own file safely. A <strong>READY handoff</strong> is a worker’s message containing its commit and actual test result. A <strong>commit SHA</strong> is the revision ID you review and integrate.</p>
-<h3>How to use the images</h3>
-<p>The Antigravity input screenshot was captured from a real Herdr pane; its account details are redacted. The output captures below come from the verified Antigravity rehearsal and its independent test run. They are formatted excerpts for readability, with long paths shortened. The skill image shows the actual workshop file. Use them to recognize each checkpoint; your pane IDs, paths and commit SHAs will differ.</p>
-<h3>Prepare before event day</h3>
-<p>Complete this preparation before the one-hour session. The opening takes 15 minutes, this lab takes 40 minutes, and discussion takes 5 minutes. Materials are in English. The instructor delivers the session in Indonesian.</p>
-<h3>Prerequisites</h3>
-<p>You should be comfortable opening a terminal, reading JavaScript, and inspecting a Git diff. Use macOS or Linux for the commands below, or an instructor-tested WSL environment on Windows. Native PowerShell needs different shell syntax.</p>
-<p>Install Node.js 22 or newer, Git, Herdr TUI, and the <strong>Antigravity CLI</strong> before arriving. The Antigravity desktop app alone does not provide the terminal sessions used in this lab. Follow the official <a href="https://antigravity.google/docs/getting-started?tab=cli">Antigravity quickstart</a> and <a href="https://herdr.dev/tui/docs/install/">Herdr install guide</a>. Sign in to Antigravity, select a Gemini model available to your account, and successfully complete a small test prompt. You need network access and sufficient agent quota for one coordinator and two worker sessions. No Google Cloud project or deployment is required.</p>
-<p>Clone the unfinished workshop starter into a fresh directory:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+</style></head><body><header><strong>One Developer. One Month. A Thousand Deliveries.</strong><p>Building an agent orchestration workflow with Google Antigravity and Herdr to deliver 100 issues in a day</p><p>40-minute codelab · GDG Jakarta</p></header><div class="shell"><aside aria-label="Codelab steps"><h2>Steps</h2><button class="step-link" data-step="0" aria-controls="step-0"><span>SETUP</span>Before you start</button><button class="step-link" data-step="1" aria-controls="step-1"><span>0–3 MIN</span>The app we’re fixing</button><button class="step-link" data-step="2" aria-controls="step-2"><span>3–8 MIN</span>Run the app</button><button class="step-link" data-step="3" aria-controls="step-3"><span>8–12 MIN</span>Ask for a plan</button><button class="step-link" data-step="4" aria-controls="step-4"><span>12–17 MIN</span>Read the skill</button><button class="step-link" data-step="5" aria-controls="step-5"><span>17–25 MIN</span>Start the workers</button><button class="step-link" data-step="6" aria-controls="step-6"><span>25–30 MIN</span>Compare the answers</button><button class="step-link" data-step="7" aria-controls="step-7"><span>30–37 MIN</span>Review and combine the fixes</button><button class="step-link" data-step="8" aria-controls="step-8"><span>37–40 MIN</span>Change one rule</button></aside><main><section id="step-0" class="step" tabindex="-1"><p class="step-meta">Setup</p><h1>Before you start</h1><p>We’re fixing a small event-registration app. It currently shows <strong>0 seats left</strong> and <strong>0 attendees</strong>. By the end, it should show <strong>4 seats left</strong>, <strong>2 attendees</strong>, and pass all 11 tests.</p>
+<p>You’ll use Antigravity with Gemini to run one coordinator and two coding workers. Herdr keeps them in separate terminal panes and lets them send messages to each other. You’ll review what they produce before combining the changes.</p>
+<p>The session is 15 minutes of introduction, 40 minutes of hands-on work, and 5 minutes of questions. The guide is in English; the session is delivered in Indonesian.</p>
+<h3>Setup</h3>
+<p>Install these before the event:</p>
+<ul>
+<li>Node.js 22 or newer and Git.</li>
+<li><a href="https://herdr.dev/tui/docs/install/">Herdr TUI</a>.</li>
+<li><a href="https://antigravity.google/docs/getting-started?tab=cli">Antigravity CLI</a>. Sign in, select a Gemini model, and try a prompt. The desktop app alone won’t work for this lab.</li>
+</ul>
+<p>You’ll need internet access and quota for three agent sessions. These commands use macOS or Linux shell syntax; Windows attendees should use a prepared WSL setup. If you get stuck during setup, pair with someone whose tools are ready.</p>
+<h3>Get the project</h3>
+<p>Clone the starter in a new folder. If you have already cloned it, skip this block and stay in the project folder.</p>
 <pre><code class="language-bash">mkdir gdg-workshop-attempt-01 &amp;&amp;
 cd gdg-workshop-attempt-01 &amp;&amp;
 git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &amp;&amp;
 cd gdg-jakarta-agent-orchestration
 </code></pre>
-<p>This repository contains the unfinished project and the codelab. It has no facilitator solutions. Keep your workshop changes local.</p>
-<p>From the cloned repository root, check:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>Use a new outer folder for each attempt. The two worker folders will sit next to your project, so don’t reuse a previous run’s folder.</p>
+<p>Check the tools from the project folder:</p>
 <pre><code class="language-bash">node --version
 git --version
 herdr --version
 agy --help
 </code></pre>
-<p>Before the workshop, confirm Git can create a local commit with your preferred identity:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>Check that Git has your author details:</p>
 <pre><code class="language-bash">git var GIT_AUTHOR_IDENT &amp;&amp; git var GIT_COMMITTER_IDENT
 </code></pre>
-<p>If either command fails, configure your preferred <code>user.name</code> and <code>user.email</code> in this project, then repeat the check. Use your own author identity, including a GitHub noreply email if preferred. Finish this before the timed lab.</p>
-<p>Use a new outer directory for every attempt or pair: both sibling worker worktrees will be created inside it. If <code>gdg-workshop-attempt-01</code> already exists, choose a new unused name. Do not reuse an existing worker directory.</p>
-<p>Install the release-matched official Herdr skill into this project:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>If that fails, set your own <code>user.name</code> and <code>user.email</code> in this repository and try again.</p>
+<p>Install the Herdr skill that matches your installed version:</p>
 <pre><code class="language-bash">mkdir -p .agents/skills/herdr &amp;&amp;
 herdr --skill &gt; .agents/skills/herdr/SKILL.md &amp;&amp;
 test -s .agents/skills/herdr/SKILL.md
 </code></pre>
-<p>The custom <code>.agents/skills/herdr-orchestration/SKILL.md</code> is already in the repository. The official Herdr skill supplies tool mechanics. The custom skill supplies this workshop&#39;s coordination policy. See <a href="https://herdr.dev/tui/docs/agent-skill/">Herdr skill documentation</a> and <a href="https://antigravity.google/docs/skills">Antigravity skills</a>.</p>
-<p><strong>Ready check:</strong> <code>agy</code> opens, you can get a response using Gemini, and both skill files are nonempty. Stop and fix any failed setup command before proceeding. Exit the test agent before beginning the lab. If setup is incomplete, pair with a prepared attendee so you can still practise coordination within the time limit.</p>
-</section><section id="step-1" class="step" tabindex="-1"><p class="step-meta">Step 1 of 8 · 3 minutes</p><h1>What you will build</h1><div class="step-brief"><p><strong>GOAL</strong> Understand why this project needs two independent fixes.</p><p><strong>WHERE</strong> Read the fixture and the task table below.</p><p><strong>LOOK FOR</strong> Explain why 6 reserved seats can belong to 2 attendees.</p></div>
-
-
-<h3>The concrete problem</h3>
-<p>The fixture in <code>fixtures/event.js</code> represents an event with <strong>10 seats</strong>. Confirmed bookings reserve <strong>2 + 1 + 3 = 6 seats</strong>. Two bookings belong to Ayu with differently formatted versions of the same email; another belongs to Budi. A cancelled booking uses no seats.</p>
+<p>The workshop’s <code>herdr-orchestration</code> skill is already included. Herdr’s skill explains the commands; the workshop skill explains how to divide and review the work.</p>
+<p>Check that <code>agy</code> can answer a Gemini prompt, then exit that test session. Fix any setup errors before continuing. No <code>npm install</code> is needed.</p>
+</section><section id="step-1" class="step" tabindex="-1"><p class="step-meta">Step 1 of 8 · 3 minutes</p><h1>The app we’re fixing</h1><p>Open <code>fixtures/event.js</code>. There are 10 seats and four bookings:</p>
 <table>
 <thead>
 <tr>
-<th>Question</th>
-<th>Correct answer</th>
-<th>Why</th>
+<th>Booking</th>
+<th>Seats</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>How many seats remain?</td>
-<td><strong>4</strong></td>
-<td>10 seats minus 6 confirmed seats</td>
+<td>Ayu</td>
+<td>2</td>
+<td>Confirmed</td>
 </tr>
 <tr>
-<td>How many unique attendees?</td>
-<td><strong>2</strong></td>
-<td>Ayu and Budi, after normalizing emails</td>
+<td>Ayu again, with different email formatting</td>
+<td>1</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Budi</td>
+<td>3</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Cancelled booking</td>
+<td>2</td>
+<td>Cancelled</td>
 </tr>
 </tbody></table>
-<p>The project includes a small registration dashboard. It imports the actual backend summary code and displays the seat count, unique attendees, booking rows, and JSON response. After the agents fix and integrate the three source modules, refresh the page to see the result. The frontend, fixture, and tests are already provided; workers keep their existing source-file ownership.</p>
-<h3>Your route through the lab</h3>
-<ol>
-<li><strong>Open the dashboard:</strong> run <code>npm run web</code>, see 0 seats / 0 attendees, then launch the coordinator.</li>
-<li><strong>Make a plan:</strong> split seat counting and attendee counting into independent tasks.</li>
-<li><strong>Read the rules:</strong> find how the skill controls ownership and result delivery.</li>
-<li><strong>Delegate:</strong> the coordinator launches two workers and receives their READY messages.</li>
-<li><strong>Move context:</strong> relay why 6 reserved seats can represent 2 attendees.</li>
-<li><strong>Review, combine, and refresh:</strong> inspect the worker commits, approve integration, run all 11 tests, then refresh the dashboard to see 4 seats / 2 attendees.</li>
-<li><strong>Take it home:</strong> change one coordination rule for your own workflow.</li>
-</ol>
-<p>Your visible deliverable is the GDG registration dashboard showing the correct results from its JavaScript backend. One agent fixes capacity calculations while another fixes attendee deduplication. You coordinate their work, review the results, and then connect the reviewed functions in an event summary.</p>
-<p>By the end, you can assign separate work to agents, relay a result between them, distinguish an agent&#39;s state from evidence of success, and adapt a reusable orchestration skill.</p>
-<h3>The roles</h3>
+<p>The confirmed bookings use <strong>6 seats</strong>, leaving <strong>4</strong>. Ayu’s two bookings count as one unique attendee, so there are <strong>2 attendees</strong>.</p>
+<p>We’ll split the work like this:</p>
 <table>
 <thead>
 <tr>
-<th>Role</th>
-<th>Responsibility</th>
+<th>Who</th>
+<th>File</th>
+<th>Job</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>You</td>
-<td>Choose tasks, inspect evidence, and accept the result</td>
-</tr>
-<tr>
-<td>Antigravity coordinator</td>
-<td>Delegate through Herdr, read responses, relay context, and track dependencies</td>
-</tr>
-<tr>
 <td>Capacity worker</td>
-<td>Edit only <code>src/capacity.js</code></td>
+<td><code>src/capacity.js</code></td>
+<td>Count confirmed seats</td>
 </tr>
 <tr>
 <td>Attendee worker</td>
-<td>Edit only <code>src/attendees.js</code></td>
+<td><code>src/attendees.js</code></td>
+<td>Normalize and deduplicate confirmed emails</td>
+</tr>
+<tr>
+<td>Coordinator, after your review</td>
+<td><code>src/summary.js</code></td>
+<td>Combine the two results</td>
 </tr>
 </tbody></table>
-<p>The coordinator implements the summary only after you request the integration phase. Each worker uses its own Git worktree and branch. The coordinator keeps the starting checkout intact until you accept the two fixes. Workers push result or blocker messages directly to the verified coordinator pane. This mirrors the current workflow on the speaker’s always-on PC, without requiring remote infrastructure.</p>
-<p><strong>Checkpoint:</strong> you can explain why issues 01 and 02 can run together and issue 03 must wait for their reviewed results.</p>
-</section><section id="step-2" class="step" tabindex="-1"><p class="step-meta">Step 2 of 8 · 5 minutes</p><h1>Open the dashboard and start the coordinator</h1><div class="step-brief"><p><strong>GOAL</strong> Open the broken registration dashboard, see the failing tests, and start your coordinator.</p><p><strong>WHERE</strong> TERMINAL first; then Antigravity inside a Herdr pane.</p><p><strong>LOOK FOR</strong> 3 passing / 8 failing tests, a dashboard showing 0 / 0, then an Antigravity input prompt.</p></div>
-
-<p>From the cloned repository root, create your own local workshop branch. The official Herdr skill was installed in prework, so commit that release-matched file into your local baseline before creating worker worktrees:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>The frontend is provided. It reads these functions, so the numbers on screen change when the code is fixed.</p>
+<p>You’ll type shell commands in a normal terminal and paste the supplied prompts into the Antigravity coordinator. A <strong>pane</strong> is one terminal area in Herdr. A <strong>worktree</strong> is a separate checkout for a worker. <strong>READY</strong> is the worker’s message with its commit ID and test result.</p>
+</section><section id="step-2" class="step" tabindex="-1"><p class="step-meta">Step 2 of 8 · 5 minutes</p><h1>Run the app</h1><p>First, save the starting point in Git:</p>
 <pre><code class="language-bash">git switch -c workshop/local &amp;&amp;
 git add .agents/skills/herdr/SKILL.md &amp;&amp;
 git commit -m &quot;Install release-matched Herdr skill for workshop&quot; &amp;&amp;
@@ -153,119 +105,84 @@ git tag workshop-start &amp;&amp;
 test &quot;$(git rev-parse workshop-start)&quot; = &quot;$(git rev-parse HEAD)&quot; &amp;&amp;
 git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md
 </code></pre>
-<p>The <code>workshop-start</code> tag is local to your fresh clone. Leave it on this starting revision. Do not force-update an existing tag or reuse a previous participant run; use a fresh clone instead.</p>
-<p>Stop if the Git block reports any error. Do not create worker worktrees until the tag equals the current HEAD and <code>git cat-file</code> confirms the official Herdr skill exists in that baseline. Do not force-update an existing tag; use a fresh copy or clone for a new participant run.</p>
-<p>After those Git checks succeed, run the intentionally failing baseline:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>Stop if this fails. The <code>workshop-start</code> tag must point to the current commit and include the installed Herdr skill. If that tag already exists, start with a fresh project copy instead of replacing it.</p>
+<p>Run the tests:</p>
 <pre><code class="language-bash">npm test
 </code></pre>
-<p>Git needs your name and email configured. If the commit asks for them, set your preferred identity locally in this new repository and repeat the commit. There are no package dependencies, so <code>npm install</code> is unnecessary.</p>
-<p><strong>Expected baseline: 11 tests, 3 passing and 8 failing.</strong> These failures are the backlog, not setup problems. The starter&#39;s demo returns zero values until you complete the lab.</p>
-<figure class="lesson-figure"><a href="codelab-assets/01-baseline.png" target="_blank" rel="noopener" aria-label="Enlarge Starting test output"><img src="codelab-assets/01-baseline.png" alt="Starting test output" loading="lazy"></a><figcaption>The real rehearsal starts with 3 passing and 8 failing tests. This is the intended backlog, so continue to the planning step. <span>Click the image to enlarge.</span></figcaption></figure>
+<p>Expect <strong>3 passing and 8 failing</strong>. We’ll fix those failures during the lab.</p>
+<figure class="lesson-figure"><a href="codelab-assets/01-baseline.png" target="_blank" rel="noopener" aria-label="Enlarge Starting test output"><img src="codelab-assets/01-baseline.png" alt="Starting test output" loading="lazy"></a><figcaption>The starter has 3 passing tests and 8 failing tests. Click to enlarge.</figcaption></figure>
 
-
-
-<h3>See the broken result in your browser</h3>
-<p>Open a second normal terminal tab, enter this same workshop project directory, and start the frontend:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>In a second terminal tab, enter the same project folder and start the app:</p>
 <pre><code class="language-bash">npm run web
 </code></pre>
-<p>Open <strong><a href="http://localhost:4173">http://localhost:4173</a></strong> in your browser. Keep this server terminal running. The first view shows <strong>0 remaining seats</strong>, <strong>0 unique attendees</strong>, and an amber message saying the fixture is not correct yet. These values come from the unfinished <code>buildSummary</code> function.</p>
-<p>The booking list shows why the correct answers will be <strong>4 remaining seats</strong> and <strong>2 unique attendees</strong>. The target labels are the fixture expectations; the large numbers are your current code’s actual output.</p>
-<figure class="lesson-figure"><a href="codelab-assets/07-frontend-before.png" target="_blank" rel="noopener" aria-label="Enlarge the unfinished registration dashboard"><img src="codelab-assets/07-frontend-before.png" alt="Registration dashboard before fixes: 0 remaining seats, 0 unique attendees, amber warning and four booking records" loading="lazy"></a><figcaption><strong>Before the fixes.</strong> This screenshot comes from the unfinished starter running locally. Keep the browser open while the agents work; refresh after integration. <span>Click the image to enlarge.</span></figcaption></figure>
+<p>Open <strong><a href="http://localhost:4173">http://localhost:4173</a></strong>. You should see <strong>0 remaining seats</strong> and <strong>0 attendees</strong>. Leave this terminal running.</p>
+<figure class="lesson-figure"><a href="codelab-assets/07-frontend-before.png" target="_blank" rel="noopener" aria-label="Enlarge the unfinished registration dashboard"><img src="codelab-assets/07-frontend-before.png" alt="Registration dashboard before fixes: 0 remaining seats, 0 unique attendees, amber warning and four booking records" loading="lazy"></a><figcaption>The app before the fixes: 0 remaining seats and 0 attendees. Click to enlarge.</figcaption></figure>
 
-<p>Return to your first terminal tab to start Herdr below. Later, run review commands from a third normal terminal tab in the project root; leave both the web server and the coordinator running.</p>
-<p>Keep the codelab and registration dashboard open in your browser. Use separate terminal tabs for the web server, Herdr/coordinator, and your later review commands.</p>
-<p>Start Herdr:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>Back in your first terminal tab, start Herdr:</p>
 <pre><code class="language-bash">herdr
 </code></pre>
-<p>If Herdr attaches to an existing session, open a fresh shell pane for this lab and enter the cloned repository directory there. Before launching the coordinator, check in that pane:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>If it opens an existing session, use a fresh shell pane and enter your workshop project folder there. Check:</p>
 <pre><code class="language-bash">pwd
 printenv HERDR_ENV
 herdr --help
 herdr agent start --help
 </code></pre>
-<p><code>pwd</code> must show your workshop repository and <code>HERDR_ENV</code> must be <code>1</code>. Use this shell for the coordinator:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>The folder should be your workshop project, and <code>HERDR_ENV</code> should be <code>1</code>. Start Antigravity in that pane:</p>
 <pre><code class="language-bash">agy
 </code></pre>
-<p>Choose a Gemini model available to your account. Keep the normal permission settings and read any prompts that need your decision.</p>
-<figure class="lesson-figure"><a href="codelab-assets/00-antigravity-input.png" target="_blank" rel="noopener" aria-label="Enlarge the Antigravity input screenshot"><img src="codelab-assets/00-antigravity-input.png" alt="Actual Antigravity CLI screen with a Gemini model selected and an empty greater-than input prompt between horizontal lines" loading="lazy"></a><figcaption><strong>This is COORDINATOR CHAT.</strong> Paste the next step’s English prompt at the <code>&gt;</code> input between the horizontal lines. Use your separate normal terminal for shell commands. Actual Herdr terminal capture; account details redacted. Your CLI version and theme may differ. <span>Click the image to enlarge.</span></figcaption></figure>
+<p>Choose a Gemini model available to your account. Read any permission prompts before answering.</p>
+<figure class="lesson-figure"><a href="codelab-assets/00-antigravity-input.png" target="_blank" rel="noopener" aria-label="Enlarge the Antigravity input screenshot"><img src="codelab-assets/00-antigravity-input.png" alt="Actual Antigravity CLI screen with a Gemini model selected and an empty greater-than input prompt between horizontal lines" loading="lazy"></a><figcaption>Paste the workshop prompts at the > input. Use a normal terminal for shell commands. Click to enlarge.</figcaption></figure>
 
-<p><strong>Checkpoint:</strong> the coordinator runs inside a Herdr pane in the correct directory. You can see its state in Herdr.</p>
-</section><section id="step-3" class="step" tabindex="-1"><p class="step-meta">Step 3 of 8 · 4 minutes</p><h1>Plan the backlog</h1><div class="step-brief"><p><strong>GOAL</strong> Ask the coordinator to divide the work before coding.</p><p><strong>WHERE</strong> COORDINATOR CHAT — copy the prompt below.</p><p><strong>LOOK FOR</strong> Two independent workers proposed; summary waits for your review.</p></div>
-
-<p>Paste this into the coordinator:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
+<p>Keep the dashboard and this guide open. You now have one terminal running the app and another running Herdr. You’ll open a third terminal for the review commands later.</p>
+</section><section id="step-3" class="step" tabindex="-1"><p class="step-meta">Step 3 of 8 · 4 minutes</p><h1>Ask for a plan</h1><p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Use the herdr-orchestration skill in plan-only mode.
 Read AGENTS.md and issues/01-capacity.md, issues/02-attendees.md,
 and issues/03-summary.md. Explain the dependencies, file ownership,
 and test evidence required for each task.
 Do not start agents or edit files yet.
 </code></pre>
-<p>Check the plan against this contract:</p>
+<p>The coordinator should propose two independent workers. The summary task waits until you have reviewed both fixes.</p>
 <table>
 <thead>
 <tr>
-<th>Issue</th>
-<th>Writable file</th>
-<th>Test command</th>
-<th>Dependency</th>
+<th>Task</th>
+<th>Allowed file</th>
+<th>Test</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>01 Capacity</td>
+<td>Capacity</td>
 <td><code>src/capacity.js</code></td>
 <td><code>npm run test:capacity</code></td>
-<td>None</td>
 </tr>
 <tr>
-<td>02 Attendees</td>
+<td>Attendees</td>
 <td><code>src/attendees.js</code></td>
 <td><code>npm run test:attendees</code></td>
-<td>None</td>
 </tr>
 <tr>
-<td>03 Summary</td>
+<td>Summary, later</td>
 <td><code>src/summary.js</code></td>
 <td><code>npm run test:summary</code></td>
-<td>Review 01 and 02 first</td>
 </tr>
 </tbody></table>
-<p>Confirmed registrations consume their <strong>seat count</strong>, including repeated bookings by the same email. The attendee list counts <strong>unique normalized emails</strong>. These are different measures.</p>
-<p><strong>Checkpoint:</strong> the coordinator proposes two independent workers and keeps issue 03 for later. Correct the plan before launching if it gives both workers the same file.</p>
-</section><section id="step-4" class="step" tabindex="-1"><p class="step-meta">Step 4 of 8 · 5 minutes</p><h1>Inspect the orchestration skill</h1><div class="step-brief"><p><strong>GOAL</strong> Find the instructions that make the coordinator behave predictably.</p><p><strong>WHERE</strong> EDITOR to read the skill; COORDINATOR CHAT to ask about it.</p><p><strong>LOOK FOR</strong> A brief with a task, one writable file, a test, and a return address.</p></div>
-
-<p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Its frontmatter makes the skill discoverable:</p>
-<pre><code class="language-yaml">---
-name: herdr-orchestration
-description: Coordinate the GDG workshop backlog through isolated Antigravity workers in Herdr and direct pushed handoffs. Use when assigned the coordinator role for the capacity and attendee issues. Worker assignments do not activate this skill.
----
-</code></pre>
-<p>Read the Establish push delivery, Isolate and dispatch, Handoffs, and Review and integrate sections. Find the instructions that:</p>
-<ol>
-<li>Verify a worker bootstrap receipt before launching the rest of the team.</li>
-<li>Give coding workers separate branches and worktrees.</li>
-<li>Require direct READY or BLOCKED pushes instead of polling.</li>
-<li>Pause for your review before integrating the dependent summary task.</li>
-</ol>
-<p>Ask the coordinator:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
+<p>If the plan gives both workers the same file or starts the summary early, ask the coordinator to correct it.</p>
+</section><section id="step-4" class="step" tabindex="-1"><p class="step-meta">Step 4 of 8 · 5 minutes</p><h1>Read the skill</h1><p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Find the rules that tell the coordinator to:</p>
+<ul>
+<li>Check that the first worker can reply before starting the second.</li>
+<li>Give each worker its own branch and worktree.</li>
+<li>Receive READY or BLOCKED messages directly from workers.</li>
+<li>Wait for your review before combining changes.</li>
+</ul>
+<p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Explain which instructions come from the official herdr skill and
 which come from herdr-orchestration. Show the worker assignment and
 return format you will use. Keep this plan-only.
 </code></pre>
-<figure class="lesson-figure"><a href="codelab-assets/02-skill.png" target="_blank" rel="noopener" aria-label="Enlarge Orchestration skill excerpt"><img src="codelab-assets/02-skill.png" alt="Orchestration skill excerpt" loading="lazy"></a><figcaption>Open this file in your editor. Find the first-worker receipt and direct READY/BLOCKED push rules. <span>Click the image to enlarge.</span></figcaption></figure>
+<figure class="lesson-figure"><a href="codelab-assets/02-skill.png" target="_blank" rel="noopener" aria-label="Enlarge Orchestration skill excerpt"><img src="codelab-assets/02-skill.png" alt="Orchestration skill excerpt" loading="lazy"></a><figcaption>The skill file contains the coordinator’s working rules. Click to enlarge.</figcaption></figure>
 
-<p>Herdr provides the control surface. The skill tells the coordinator how to use it for this task. Separate conversations need explicit context handoffs.</p>
-<p>If the skill does not appear, restart the coordinator from the repository after checking its path. You can also explicitly ask the agent to read the two <code>SKILL.md</code> files. Current Antigravity CLI versions expose skills as slash commands, but natural-language invocation keeps this exercise independent of command-menu changes.</p>
-<p><strong>Checkpoint:</strong> the worker assignment includes issue path, writable file, acceptance criteria, targeted test command, and expected response.</p>
-</section><section id="step-5" class="step" tabindex="-1"><p class="step-meta">Step 5 of 8 · 8 minutes</p><h1>Run two workers in parallel</h1><div class="step-brief"><p><strong>GOAL</strong> Let the coordinator launch and assign the two independent fixes.</p><p><strong>WHERE</strong> COORDINATOR CHAT — paste the execution prompt once.</p><p><strong>LOOK FOR</strong> Two worker panes and two READY messages, each with 4 passing tests.</p></div>
-
-<p>Paste this into the coordinator:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
+<p>If the agent can’t find the skill, ask it to read the file at that path. Also check <code>.agents/skills/herdr/SKILL.md</code> exists and is not empty.</p>
+</section><section id="step-5" class="step" tabindex="-1"><p class="step-meta">Step 5 of 8 · 8 minutes</p><h1>Start the workers</h1><p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Execute the plan using herdr-orchestration and the official herdr skill.
 Verify this coordinator pane and workspace as the worker push target.
 Create two isolated worktrees from workshop-start:
@@ -284,31 +201,17 @@ watchers, extra helpers, remote pushes, or GitHub writes.
 On both READY handoffs, inspect the exact commits and test evidence,
 then pause for my review. Do not integrate or implement issue 03 yet.
 </code></pre>
-<p>New worker folders may trigger Antigravity’s workspace trust dialog. Read the exact path and approve only the workshop worktree you intend to use. The coordinator can pause to request this decision; it must not send blind confirmation keys.</p>
-<p>You should see two additional agent panes. They may finish at different times. Observe how the coordinator uses the Herdr control surface.</p>
-<details class="optional"><summary>Optional: understand the commands the coordinator runs</summary>
+<p>Antigravity may ask whether you trust a worker’s folder. Check that it is the workshop worktree before approving it.</p>
+<p>The first worker sends a short message confirming its pane, folder, branch, and reply address:</p>
+<figure class="lesson-figure"><a href="codelab-assets/03-bootstrap.png" target="_blank" rel="noopener" aria-label="Enlarge First worker bootstrap receipt"><img src="codelab-assets/03-bootstrap.png" alt="First worker bootstrap receipt" loading="lazy"></a><figcaption>The first worker confirms where it is and how to reply. Click to enlarge.</figcaption></figure>
 
-<p>The following are <strong>command patterns</strong> for reading the transcript, not another set of commands you must run:</p>
-<p><strong>REFERENCE ONLY — the coordinator runs commands like these. Do not paste this example:</strong></p>
-<pre><code class="language-bash">git worktree add ../gdg-capacity -b workshop/capacity workshop-start
-herdr pane split --current --direction right --cwd &lt;worker-worktree&gt; --no-focus
-herdr agent start &lt;unique-name&gt; --kind agy --pane &lt;returned-pane-id&gt;
-herdr agent prompt &lt;worker&gt; &quot;&lt;bounded assignment and verified return address&gt;&quot;
-# From the worker, send its result directly to the coordinator:
-herdr agent prompt &lt;verified-coordinator-pane&gt; &quot;READY &lt;issue, head, test evidence&gt;&quot;
-</code></pre>
-<p>The coordinator should parse actual pane IDs from JSON and choose split directions that fit your screen. Names and IDs shown in angle brackets are placeholders in this explanation only. The installed binary&#39;s help is the command authority.</p>
-</details>
+<p>The coordinator then assigns both fixes. When each worker finishes, it sends READY with a commit ID and its test result:</p>
+<figure class="lesson-figure"><a href="codelab-assets/04-ready.png" target="_blank" rel="noopener" aria-label="Enlarge Two READY handoffs from the real rehearsal"><img src="codelab-assets/04-ready.png" alt="Two READY handoffs from the real rehearsal" loading="lazy"></a><figcaption>Both workers have sent a commit and their test results. Your commit IDs will be different. Click to enlarge.</figcaption></figure>
 
-<figure class="lesson-figure"><a href="codelab-assets/03-bootstrap.png" target="_blank" rel="noopener" aria-label="Enlarge First worker bootstrap receipt"><img src="codelab-assets/03-bootstrap.png" alt="First worker bootstrap receipt" loading="lazy"></a><figcaption>In the coordinator conversation, look for the first worker’s incoming message confirming its pane, directory, branch and return route. <span>Click the image to enlarge.</span></figcaption></figure>
-
-<figure class="lesson-figure"><a href="codelab-assets/04-ready.png" target="_blank" rel="noopener" aria-label="Enlarge Two READY handoffs from the real rehearsal"><img src="codelab-assets/04-ready.png" alt="Two READY handoffs from the real rehearsal" loading="lazy"></a><figcaption>Each READY message must identify one issue, one source file, a tested commit SHA and 4 passing tests. Your IDs and SHAs will differ; use your own READY messages during review. <span>Click the image to enlarge.</span></figcaption></figure>
-
-<p><strong>Checkpoint:</strong> each worker pushes a READY handoff with its commit SHA. The capacity suite passes 4 tests in its worktree and the attendee suite passes 4 tests in its worktree. The coordinator checkout is still unchanged. Its full suite remains at 3 passing and 8 failing until you integrate the worker commits.</p>
-</section><section id="step-6" class="step" tabindex="-1"><p class="step-meta">Step 6 of 8 · 5 minutes</p><h1>Relay context between agents</h1><div class="step-brief"><p><strong>GOAL</strong> Make one worker’s result useful to another worker.</p><p><strong>WHERE</strong> COORDINATOR CHAT — paste the contract question.</p><p><strong>LOOK FOR</strong> Capacity says 6 reserved / 4 left; attendees explains 2 unique people.</p></div>
-
-<p>The fixture has two confirmed bookings under differently formatted versions of Ayu&#39;s email. Ask the coordinator to reconcile the meaning of the two workers&#39; results:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
+<p>Each worker should pass <strong>4 tests</strong> in its own worktree. The original project still has 3 passing and 8 failing tests, and the dashboard still shows 0/0. We haven’t combined the fixes yet.</p>
+<p>The coordinator should wait for the workers to send messages. If a worker reports a problem, inspect that problem. Don’t add a status-checking loop or keep prompting it for updates.</p>
+</section><section id="step-6" class="step" tabindex="-1"><p class="step-meta">Step 6 of 8 · 5 minutes</p><h1>Compare the answers</h1><p>Ask the coordinator to pass a question between the workers:</p>
+<p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Relay a contract question to the capacity worker: should the repeated
 Ayu email reduce the reserved-seat total? Ask for the fixture&#39;s reserved
 seats and remaining seats, with a reason based on the issue contract.
@@ -317,16 +220,12 @@ the same fixture has a different unique-attendee count.
 Ask each worker to push its answer to this verified coordinator pane.
 Summarize those handoffs. Keep code unchanged and do not poll.
 </code></pre>
-<p>Expected explanation: the fixture reserves <strong>6 seats</strong>, leaves <strong>4 seats</strong>, and contains <strong>2 unique confirmed attendee emails</strong>. Deduplicating emails does not cancel confirmed bookings. The coordinator supplies the relevant context to the second worker through another prompt.</p>
-<p>Inspect one pushed READY handoff. It should state the issue, worktree/branch, tested commit SHA, changed file, actual test command/outcome, and blockers. Ask for missing evidence if necessary.</p>
-<p><strong>No polling:</strong> the coordinator should yield while workers act, then resume on a direct pushed message. A report file or idle state is insufficient as a notification. If a delivery error or worker-reported failure occurs, inspect that specific problem once before retrying. If startup or an approval blocks an agent, inspect the actual dialog. Do not send blind confirmation keys.</p>
-<figure class="lesson-figure"><a href="codelab-assets/05-relay.png" target="_blank" rel="noopener" aria-label="Enlarge Actual cross-worker contract answers"><img src="codelab-assets/05-relay.png" alt="Actual cross-worker contract answers" loading="lazy"></a><figcaption>The capacity worker says 6 seats reserved and 4 left. After the coordinator relays that context, the attendee worker explains 2 unique emails. <span>Click the image to enlarge.</span></figcaption></figure>
+<figure class="lesson-figure"><a href="codelab-assets/05-relay.png" target="_blank" rel="noopener" aria-label="Enlarge Actual cross-worker contract answers"><img src="codelab-assets/05-relay.png" alt="Actual cross-worker contract answers" loading="lazy"></a><figcaption>The workers explain why 6 booked seats belong to 2 attendees. Click to enlarge.</figcaption></figure>
 
-<p><strong>Checkpoint:</strong> you can identify the message the coordinator relayed and explain why the second worker needed that context.</p>
-</section><section id="step-7" class="step" tabindex="-1"><p class="step-meta">Step 7 of 8 · 7 minutes</p><h1>Integrate fixes and refresh the dashboard</h1><div class="step-brief"><p><strong>GOAL</strong> Accept the two fixes, then combine them into the summary.</p><p><strong>WHERE</strong> TERMINAL for your review; COORDINATOR CHAT for integration approval.</p><p><strong>LOOK FOR</strong> 11 passing tests and a refreshed dashboard with 4 remaining seats / 2 attendees.</p></div>
-
-<p>Open a third terminal tab and enter your workshop repository root (the coordinator checkout, not either worker folder). Keep the Antigravity coordinator open in Herdr. In this normal shell, review the two worker commits and run their targeted checks:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>You should hear <strong>6 seats booked</strong>, <strong>4 seats left</strong>, and <strong>2 unique attendees</strong>. Ayu’s second booking uses another seat without adding another unique email.</p>
+<p>Check which information the coordinator passed to the attendee worker. This is how two separate agent conversations share the part of the task they need.</p>
+</section><section id="step-7" class="step" tabindex="-1"><p class="step-meta">Step 7 of 8 · 7 minutes</p><h1>Review and combine the fixes</h1><p>Open a third normal terminal tab in your original project folder. Leave the app server and Antigravity running.</p>
+<p>Read the two diffs and verify each worker’s result:</p>
 <pre><code class="language-bash">git -C ../gdg-capacity show --stat HEAD
 git -C ../gdg-capacity show HEAD -- src/capacity.js
 npm run verify:handoff -- --worktree ../gdg-capacity --file src/capacity.js
@@ -334,10 +233,10 @@ git -C ../gdg-attendees show --stat HEAD
 git -C ../gdg-attendees show HEAD -- src/attendees.js
 npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
 </code></pre>
-<p>Each verifier asks you to paste the SHA from that worker’s READY message. It rejects a dirty worktree, a different repository or branch, a different head, multiple commits or merge parents, an out-of-scope file, or failing targeted tests. The agent uses the same command with <code>--head</code> set to the actual reported SHA. Stop on any rejected handoff.</p>
-<p>Compare the current worker heads with the SHAs in the READY handoffs. Each commit should change only its assigned source file. Read the code and confirm the input arrays stay intact, cancelled registrations have no effect, and capacity counts seats rather than unique emails. If another file changed, ask why before accepting it. Do not automatically discard unfamiliar changes.</p>
-<p>When you accept both fixes, send the coordinator:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
+<p>Each verifier asks for the commit SHA from that worker’s READY message. Paste your own worker’s ID, not the one in a screenshot. If verification fails, stop and ask the worker for a correction and a fresh READY message.</p>
+<p>Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.</p>
+<p>Once you accept both fixes:</p>
+<p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">I reviewed both worker commits and their targeted tests.
 Verify their heads still match the reviewed READY handoffs, then
 cherry-pick those two commits into this coordinator checkout.
@@ -347,65 +246,47 @@ Run summary tests, the complete suite, and the demo.
 Report actual outputs and remaining concerns. Leave the summary
 uncommitted for my final review. Preserve worktrees. No remote writes.
 </code></pre>
-<p>After the two cherry-picks, the full suite should have 8 passing tests and 3 failing summary tests. After the summary implementation, all 11 should pass.</p>
-<p>Then independently run:</p>
-<p><strong>TERMINAL — run this command block:</strong></p>
+<p>After combining the worker commits, only the three summary tests should still fail. Once the summary is implemented, all 11 should pass.</p>
+<p>Run your own checks in the review terminal:</p>
 <pre><code class="language-bash">npm test
 npm run demo
 git diff --stat workshop-start
 git diff -- src/summary.js
 </code></pre>
-<p><strong>Expected final check: 11 tests passing.</strong> The demo prints:</p>
+<p>Expect <strong>11 passing tests</strong> and this output:</p>
 <pre><code class="language-json">{
   &quot;eventId&quot;: &quot;gdg-jakarta&quot;,
   &quot;remaining&quot;: 4,
   &quot;attendeeCount&quot;: 2
 }
 </code></pre>
-<figure class="lesson-figure"><a href="codelab-assets/06-final.png" target="_blank" rel="noopener" aria-label="Enlarge Final independent test and demo output"><img src="codelab-assets/06-final.png" alt="Final independent test and demo output" loading="lazy"></a><figcaption>After integration, run your own checks in the review terminal. Expect 11 tests passing and the JSON values shown here. <span>Click the image to enlarge.</span></figcaption></figure>
+<figure class="lesson-figure"><a href="codelab-assets/06-final.png" target="_blank" rel="noopener" aria-label="Enlarge Final independent test and demo output"><img src="codelab-assets/06-final.png" alt="Final independent test and demo output" loading="lazy"></a><figcaption>All 11 tests pass after integration. Click to enlarge.</figcaption></figure>
 
+<p>Now return to <strong><a href="http://localhost:4173">http://localhost:4173</a></strong> and click <strong>Refresh current code</strong>. You should see <strong>4 remaining seats</strong>, <strong>2 attendees</strong>, and four available seat blocks.</p>
+<figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption>The app after the fixes: 4 remaining seats and 2 attendees. Click to enlarge.</figcaption></figure>
 
-<h3>Watch the result change</h3>
-<p>Return to <strong><a href="http://localhost:4173">http://localhost:4173</a></strong> and click <strong>Refresh current code</strong>. The page reloads your current modules: it should now show <strong>4 remaining seats</strong>, <strong>2 unique attendees</strong>, four bright available-seat blocks, and the matching JSON response. The status changes to “Fixture matches.”</p>
-<figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption><strong>After integration.</strong> Browser-verified against the reference implementation in a separate local check. Your page uses your integrated source modules. The visual fixture check accompanies the full 11-test verification. <span>Click the image to enlarge.</span></figcaption></figure>
+<p>If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers. If port 4173 is busy, stop the previous workshop server or choose another port with <code>PORT</code>.</p>
+<p>Read <code>src/summary.js</code>: it should import both helpers. The diff from <code>workshop-start</code> should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub.</p>
+</section><section id="step-8" class="step" tabindex="-1"><p class="step-meta">Step 8 of 8 · 3 minutes</p><h1>Change one rule</h1><p>Add one rule to <code>.agents/skills/herdr-orchestration/SKILL.md</code> that would help in your own project. For example: “Include the command used to reproduce the bug in every READY message.”</p>
+<p>Ask the coordinator how that changes its next assignment. You don’t need to start another worker.</p>
+<p>For the discussion: which task could run on its own, what information had to move between agents, and what did you check before accepting the code?</p>
+<details class="optional"><summary>More: the full skill bundle</summary>
 
-<p>If the view is still wrong, confirm the web server is running from the coordinator checkout, then refresh after saving the integration. Do not edit the frontend to force the expected numbers. If port 4173 is already in use, stop the previous workshop server or choose another port with the <code>PORT</code> environment variable.</p>
-<p>Inspect the summary imports. Passing tests alone could hide copied algorithms that violate the reuse requirement. The diff against <code>workshop-start</code> should contain exactly three source files. Two reviewed worker commits are already in your local history. If you want to keep the integrated result, commit <code>src/summary.js</code> after final review. Preserve the worktrees. No remote push, PR merge, or issue closure is required.</p>
-<p><strong>Checkpoint:</strong> you can explain what each worker changed, what the coordinator integrated, and what evidence you personally reviewed.</p>
-</section><section id="step-8" class="step" tabindex="-1"><p class="step-meta">Step 8 of 8 · 3 minutes</p><h1>Adapt the skill for your own project</h1><div class="step-brief"><p><strong>GOAL</strong> Carry one useful rule into your own workflow.</p><p><strong>WHERE</strong> EDITOR to add a rule; COORDINATOR CHAT to explain its effect.</p><p><strong>LOOK FOR</strong> One reusable instruction and a clear explanation of how it changes assignments.</p></div>
-
-<p>Choose one coordination rule you want to carry into your own repository. Examples include requiring a reproduction before fixing a bug, defining ownership before parallel edits, or requiring a reviewer to check a contract that tests do not cover.</p>
-<p>Add one task-specific instruction to <code>.agents/skills/herdr-orchestration/SKILL.md</code>. Ask the coordinator to explain how that instruction would change its next assignment. You do not need to start another agent.</p>
-<p>Use these questions for the final discussion:</p>
-<ul>
-<li>Which tasks were independent, and where did the dependency matter?</li>
-<li>Which message helped another agent make a correct decision?</li>
-<li>What evidence did you need beyond an idle state?</li>
-<li>How did separate worktrees make integration easier to review?</li>
-</ul>
-<p>Your result is a reviewed local change and a reusable orchestration skill. Scaling this approach to a larger backlog adds prioritization, resource limits, repository-specific verification, and review capacity. On the speaker&#39;s setup, Amp and Codex Cloud are additional agent surfaces; this workshop keeps its hands-on focus on Antigravity and Herdr. The month in the title is the speaker&#39;s case study, not a promised workshop throughput.</p>
-<details class="optional"><summary>Optional after the lab: explore the full production skill bundle</summary>
-
-<h3>A skill is a bundle, not just one Markdown file</h3>
-<p>Open <code>skills/herdr-orchestration/</code> in the project. This is the full installed production bundle, separate from the smaller lab adaptation:</p>
-<p><strong>COORDINATOR CHAT — copy this prompt:</strong></p>
-<pre><code class="language-text">skills/herdr-orchestration/
-  SKILL.md
-  agents/openai.yaml
-  scripts/notify-worker-stops.py
-  scripts/test_notify_worker_stops.py
-</code></pre>
-<p>The paired <code>skills/herdr/</code> bundle includes <code>scripts/herdr-context.py</code> and its regression tests. The production notifier subscribes to native Herdr stop events and alerts a verified coordinator. It does not periodically scan worker status. Its caller-context dependency is Linux/Codex-specific, so this Antigravity lab keeps direct task handoffs and does not start the production notifier automatically. Read <code>skills/README.md</code> for the full setup and compatibility notes.</p>
+<p>The lab uses a smaller version of the speaker’s skill. The full version is in <code>skills/herdr-orchestration/</code>, including <code>SKILL.md</code>, <code>agents/openai.yaml</code>, the native-event stop notifier, and its tests. The paired <code>skills/herdr/</code> folder includes the caller-context helper and its tests.</p>
+<p>Those production helpers are Linux/Codex-specific. They aren’t started in this Antigravity lab. See <code>skills/README.md</code> before using them elsewhere.</p>
 </details>
 
-<h3>References</h3>
+<details class="optional"><summary>About the screenshots</summary>
+
+<p>The Antigravity input image comes from a real Herdr pane, with account details hidden. The message and test images are formatted excerpts from the recorded rehearsal; long paths are shortened. The skill image shows the actual file. The dashboard images were captured against the starter and the reference implementation. Your pane and commit IDs will differ.</p>
+</details>
+
+<h3>Links</h3>
 <ul>
-<li><a href="https://antigravity.google/docs/getting-started?tab=cli">Google Antigravity quickstart</a></li>
-<li><a href="https://antigravity.google/docs/skills">Antigravity agent skills</a></li>
-<li><a href="https://herdr.dev/tui/docs/agent-automation/">Herdr agent automation</a></li>
-<li><a href="https://herdr.dev/tui/docs/agents/">Herdr agent state and supported agents</a></li>
-<li><a href="https://herdr.dev/tui/docs/agent-skill/">Herdr official skill</a></li>
+<li><a href="https://antigravity.google/docs/getting-started?tab=cli">Antigravity setup</a></li>
+<li><a href="https://antigravity.google/docs/skills">Antigravity skills</a></li>
+<li><a href="https://herdr.dev/tui/docs/">Herdr documentation</a></li>
 </ul>
-</section><nav class="controls" aria-label="Step navigation"><button id="prev">Previous</button><span id="position" aria-live="polite"></span><button class="next" id="next">Next step</button></nav><footer>Workshop documentation. Runs locally without a server or external JavaScript. Not hosted on Google Codelabs.</footer></main></div><script>
-const sections=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.step-link')];let current=0;function show(i,focus=false){current=Math.max(0,Math.min(i,sections.length-1));sections.forEach((s,k)=>s.classList.toggle('active',k===current));links.forEach((b,k)=>{if(k===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===sections.length-1;document.querySelector('#position').textContent=current===0?'Prework':current+' / '+(sections.length-1);history.replaceState(null,'','#step-'+current);if(focus){sections[current].focus();window.scrollTo({top:0,behavior:'instant'})}}links.forEach((b,i)=>b.onclick=()=>show(i,true));document.querySelector('#prev').onclick=()=>show(current-1,true);document.querySelector('#next').onclick=()=>show(current+1,true);document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.setAttribute('aria-label','Copy code block');b.onclick=async()=>{const text=pre.querySelector('code').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error('copy');a.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{b.textContent='Select code to copy'}};pre.append(b)});const initial=Number(location.hash.replace('#step-',''));show(Number.isFinite(initial)?initial:0);
+</section><nav class="controls" aria-label="Step navigation"><button id="prev">Previous</button><span id="position" aria-live="polite"></span><button class="next" id="next">Next step</button></nav><footer>GDG Jakarta · Antigravity + Herdr</footer></main></div><script>
+const sections=[...document.querySelectorAll('.step')],links=[...document.querySelectorAll('.step-link')];let current=0;function show(i,focus=false){current=Math.max(0,Math.min(i,sections.length-1));sections.forEach((s,k)=>s.classList.toggle('active',k===current));links.forEach((b,k)=>{if(k===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===sections.length-1;document.querySelector('#position').textContent=current===0?'Setup':current+' / '+(sections.length-1);history.replaceState(null,'','#step-'+current);if(focus){sections[current].focus();window.scrollTo({top:0,behavior:'instant'})}}links.forEach((b,i)=>b.onclick=()=>show(i,true));document.querySelector('#prev').onclick=()=>show(current-1,true);document.querySelector('#next').onclick=()=>show(current+1,true);document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.setAttribute('aria-label','Copy code block');b.onclick=async()=>{const text=pre.querySelector('code').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();if(!document.execCommand('copy'))throw Error('copy');a.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{b.textContent='Select code to copy'}};pre.append(b)});const initial=Number(location.hash.replace('#step-',''));show(Number.isFinite(initial)?initial:0);
 </script></body></html>

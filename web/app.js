@@ -19,7 +19,7 @@ try {
   const matches = summary.eventId === event.id && summary.remaining === 4 && summary.attendeeCount === 2;
   // This checks the visible fixture target; it does not replace the Node test suite.
   status.className = matches ? 'matches' : 'needs-fix';
-  status.textContent = matches ? 'Fixture matches. Run npm test to verify the full suite.' : 'The fixture is not correct yet. Complete the worker fixes and summary integration.';
+  status.textContent = matches ? 'Counts match the sample. Run npm test to check the rest.' : 'These counts are not correct yet. Finish the fixes, then refresh.';
   const remaining = Math.max(0, Math.min(event.capacity, Number(summary.remaining) || 0));
   const seatList = document.querySelector('#seats');
   seatList.setAttribute('aria-label', `${remaining} available seats out of ${event.capacity}, based on current summary output`);
