@@ -1,0 +1,4 @@
+interface:
+  display_name: "Herdr Orchestration"
+  short_description: "Workshop workers with direct result handoffs"
+  default_prompt: "Use $herdr-orchestration to plan the capacity and attendee fixes with isolated Antigravity workers, then wait for my instruction to start."

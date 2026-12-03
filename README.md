@@ -47,9 +47,9 @@ Run `npm test` for the full suite, or `npm run test:capacity`, `npm run test:att
 
 ## Skills
 
-The lab uses `.agents/skills/herdr-orchestration/SKILL.md`. The codelab also installs the Herdr skill from your CLI with `herdr --skill`.
+The active workshop skill is in [`.agents/skills/herdr-orchestration/`](.agents/skills/herdr-orchestration/). It includes `SKILL.md`, `agents/openai.yaml`, `scripts/notify-worker-stops.py`, and the notifier tests. The codelab also installs the Herdr skill from your CLI with `herdr --skill`.
 
-The full production bundles, scripts, and tests are in [skills/](skills/README.md). Their runtime helpers are for Codex on Linux and are optional for this Antigravity lab.
+The speaker’s general orchestration instructions and paired Herdr caller helper are in [skills/](skills/README.md). The native-event notifier requires Codex on Linux; the Antigravity lab uses direct READY/BLOCKED messages and does not start it.
 
 The workshop takes one hour: 15 minutes of slides, 40 minutes of practice, and 5 minutes of questions. English materials, Indonesian delivery.
 

@@ -41,8 +41,10 @@ After that instruction, verify the reported heads still match, cherry-pick the t
 
 For this lab, each worker keeps exactly one unpublished commit directly on workshop-start. After a requested review fix, amend only that owned commit, rerun the targeted suite, and push a new READY SHA. After READY, leave files unchanged until a coordinator instruction. The coordinator/participant runs `npm run verify:handoff -- --worktree <worker-root> --file <assigned-source> --head <READY-SHA>` before accepting that commit. This verifies the linked repository, expected branch, complete diff, clean worktree, single base parent, reported head, and targeted tests.
 
-## Full installed skill bundle
+## Included files and optional helpers
 
-This is the workshop adaptation. The full installed orchestration skill is included at [skills/herdr-orchestration/SKILL.md](../../../skills/herdr-orchestration/SKILL.md), with its agents metadata, native-event stop notifier, and tests. Its paired [Herdr skill](../../../skills/herdr/SKILL.md) includes the Linux Codex caller-context helper and tests. Read [the runtime requirements](../../../skills/README.md) before using those production helpers. They are not automatically started by this Antigravity lab.
+This folder contains the workshop instructions, [agent metadata](agents/openai.yaml), the [native-event stop notifier](scripts/notify-worker-stops.py), and its [tests](scripts/test_notify_worker_stops.py). The scripts are copies of the speaker’s installed helpers.
 
-The production notifier subscribes to native events; it is distinct from the polling loops prohibited above. Direct READY/BLOCKED handoffs remain the lab’s notification mechanism.
+The Antigravity lab uses the direct READY/BLOCKED handoffs described above. It does not start the notifier. That helper requires Codex on Linux and the paired [Herdr caller-context helper](../../../skills/herdr/scripts/herdr-context.py). Read [the runtime requirements and installation steps](../../../skills/README.md) before using it. Do not start the helper merely because it is bundled here.
+
+For the speaker’s general orchestration instructions beyond this lab, read [skills/herdr-orchestration/SKILL.md](../../../skills/herdr-orchestration/SKILL.md). That folder also retains the original helper bundle. The production notifier subscribes to native events; it is distinct from the polling loops prohibited above.

@@ -1,6 +1,6 @@
 # Full skill bundles
 
-These are copies of the skills installed on the speaker’s always-on PC on 2 December 2026. They include the scripts and tests, with installation paths made portable. The smaller skill used in the lab is in `.agents/skills/herdr-orchestration/`.
+These are copies of the skills installed on the speaker’s always-on PC on 2 December 2026. They include the scripts and tests, with installation paths made portable. The workshop instructions are in [`.agents/skills/herdr-orchestration/`](../.agents/skills/herdr-orchestration/), alongside copies of the notifier, its tests, and agent metadata. The `skills/` folder keeps the general orchestration instructions and original bundles.
 
 **The helpers below are optional and run with Codex on Linux. The Antigravity lab does not start them.**
 
@@ -18,7 +18,7 @@ The notifier listens to Herdr events rather than repeatedly checking status. It 
 
 You need Linux, Codex, and Herdr. The caller helper reads `/proc`, local Codex session state, and the Herdr socket.
 
-Install both skill folders in `${CODEX_HOME:-$HOME/.codex}/skills/`, keeping their names and scripts. Check an existing installation before replacing it. Running `herdr --skill` only prints instructions; it does not install these helper scripts.
+For the general Codex workflow, install `skills/herdr-orchestration/` and `skills/herdr/` in `${CODEX_HOME:-$HOME/.codex}/skills/`, keeping their names and scripts. Check an existing installation before replacing it. Running `herdr --skill` only prints instructions; it does not install these helper scripts.
 
 The notifier expects `herdr/scripts/herdr-context.py` under that skills directory. Start it from the verified coordinator pane with the real IDs of workers you created. Keep its process handle and stderr, check for the `SUBSCRIBED` acknowledgement, and test a stop notification with an owned worker before relying on it. Stop the listener when your team finishes. Do not make up `HERDR_ENV` or borrow another conversation’s pane.
 
@@ -30,7 +30,7 @@ These tests use mocks and temporary files. They do not start agents or connect t
 
 ```bash
 python3 -B -m unittest discover -s skills/herdr/scripts -p 'test_*.py'
-python3 -B -m unittest discover -s skills/herdr-orchestration/scripts -p 'test_*.py'
+python3 -B -m unittest discover -s .agents/skills/herdr-orchestration/scripts -p 'test_*.py'
 python3 -B skills/herdr-orchestration/scripts/notify-worker-stops.py --help
 ```
 

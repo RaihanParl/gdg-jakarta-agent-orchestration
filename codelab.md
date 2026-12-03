@@ -390,7 +390,7 @@ For the discussion: which task could run on its own, what information had to mov
 
 <details class="optional"><summary>More: the full skill bundle</summary>
 
-The lab uses a smaller version of the speaker’s skill. The full version is in `skills/herdr-orchestration/`, including `SKILL.md`, `agents/openai.yaml`, the native-event stop notifier, and its tests. The paired `skills/herdr/` folder includes the caller-context helper and its tests.
+The active workshop folder, `.agents/skills/herdr-orchestration/`, includes `SKILL.md`, `agents/openai.yaml`, the native-event stop notifier in `scripts/`, and its tests. The speaker’s general orchestration instructions are in `skills/herdr-orchestration/`. The paired `skills/herdr/` folder includes the caller-context helper and its tests.
 
 Those production helpers are Linux/Codex-specific. They aren’t started in this Antigravity lab. See `skills/README.md` before using them elsewhere.
 
