@@ -12,32 +12,42 @@ Building an agent orchestration workflow with Google Antigravity and Herdr to de
 ## What you’ll build
 Duration: 0:00
 
-Use two Antigravity workers to fix the registration counts in this app.
+Use two Antigravity workers to fix the registration counts in this app. Start with the GitHub issues: give each worker one issue, then review the fixes before integration.
 
 <div class="before-after">
 <figure><a href="codelab-assets/09-dashboard-before-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/09-dashboard-before-detail.png" alt="Before the fixes: the dashboard shows 0 seats left and 0 attendees"></a><figcaption><strong>Before</strong><span>0 seats left · 0 attendees</span></figcaption></figure>
 <figure><a href="codelab-assets/10-dashboard-after-detail.png" target="_blank" rel="noopener"><img src="codelab-assets/10-dashboard-after-detail.png" alt="After the fixes: the dashboard shows 4 seats left and 2 attendees"></a><figcaption><strong>After</strong><span>4 seats left · 2 attendees</span></figcaption></figure>
 </div>
 
+### Start with the issues
+
+| Issue | Expected result | Dependency |
+| --- | --- | --- |
+| [#1: Remaining seats](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1) | Count confirmed seats correctly | Ready |
+| [#2: Unique attendees](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/2) | Count each confirmed email once | Ready |
+| [#3: Event summary](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3) | Show both reviewed results in the app | Waits for #1 and #2 |
+
+The local `issues/` files are copies of these briefs and work offline. Leave the shared GitHub issues open; your fixes stay local. You do not need the GitHub CLI.
+
 ### Who does what
 
-<div class="agent-map" role="img" aria-label="You give instructions to the orchestrator. The orchestrator assigns tasks to the workers. Workers report back to the orchestrator, which brings results to you for review and approval.">
-<div class="map-node map-user"><strong>You</strong><span>Give instructions</span><span>Review and approve</span></div>
+<div class="agent-map" role="img" aria-label="You select GitHub issues and instruct the orchestrator. The orchestrator assigns exactly one issue to each coding worker. Workers report back to the orchestrator, which brings results to you for review and approval.">
+<div class="map-node map-user"><strong>You</strong><span>Choose issues #1 and #2</span><span>Review and approve</span></div>
 <div class="map-exchange" aria-hidden="true"><span class="to-next">Instructions</span><span class="to-prev">Results</span></div>
-<div class="map-node"><strong>Orchestrator</strong><span>Assigns tasks</span><span>Collects results</span></div>
-<div class="map-exchange" aria-hidden="true"><span class="to-next">Tasks</span><span class="to-prev">Tested fixes</span></div>
-<div class="map-workers"><div class="map-node"><strong>Capacity worker</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Attendee worker</strong><span>Counts unique emails</span></div></div>
+<div class="map-node"><strong>Orchestrator</strong><span>Checks dependencies</span><span>Assigns one issue per worker</span></div>
+<div class="map-exchange" aria-hidden="true"><span class="to-next">One issue each</span><span class="to-prev">Tested fixes</span></div>
+<div class="map-workers"><div class="map-node"><strong>Worker 01 · Issue #1</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Worker 02 · Issue #2</strong><span>Counts unique emails</span></div></div>
 </div>
 
-You tell the orchestrator what to do. The workers report back to it, and it brings the results to you. In the prompts below, we call this agent the **coordinator**.
+You command the orchestrator, called the **coordinator** in the prompts. Workers report back to it. You review their fixes before approving issue #3 integration.
 
-After you review the fixes and tell the coordinator to proceed, it combines them. Refresh the app and run the tests: the numbers should be correct and all 11 tests should pass.
+After integration, refresh the app and run the tests. The numbers should match the screenshot and all 11 tests should pass.
 
 You’ll practise three things:
 
-- Give agents separate tasks.
+- Assign one issue to each worker.
 - Pass information from one agent to another.
-- Review their changes before combining them.
+- Review each fix against its issue’s acceptance criteria.
 
 Next: set up the tools and get the starter project. The session has 15 minutes of slides, 40 minutes of practice, and 5 minutes of questions. English guide, Indonesian delivery.
 
@@ -108,13 +118,15 @@ Open `fixtures/event.js`. There are 10 seats and four bookings:
 
 The confirmed bookings use **6 seats**, leaving **4**. Ayu’s two bookings count as one unique attendee, so there are **2 attendees**.
 
-We’ll split the work like this:
+Open the three GitHub issues or their local copies. We’ll assign them like this:
 
-| Who | File | Job |
+| Issue | Owner | Allowed file |
 | --- | --- | --- |
-| Capacity worker | `src/capacity.js` | Count confirmed seats |
-| Attendee worker | `src/attendees.js` | Normalize and deduplicate confirmed emails |
-| Coordinator, after your review | `src/summary.js` | Combine the two results |
+| #1 · `issues/01-capacity.md` | Capacity worker | `src/capacity.js` |
+| #2 · `issues/02-attendees.md` | Attendee worker | `src/attendees.js` |
+| #3 · `issues/03-summary.md` | Coordinator, after your review and approval | `src/summary.js` |
+
+The issue defines the problem and acceptance criteria. The allowed file is a boundary for that issue. Issues #1 and #2 are independent; #3 waits for both reviewed commits. In this small lab the coordinator also owns the integration issue. It does not give a worker a second issue.
 
 The frontend is provided. It reads these functions, so the numbers on screen change when the code is fixed.
 
@@ -198,21 +210,25 @@ Paste into the Antigravity coordinator:
 
 ```text
 Use the herdr-orchestration skill in plan-only mode.
-Read AGENTS.md and issues/01-capacity.md, issues/02-attendees.md,
-and issues/03-summary.md. Explain the dependencies, file ownership,
-and test evidence required for each task.
+I selected GitHub issues #1 and #2 in
+https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.
+Read AGENTS.md and their offline copies: issues/01-capacity.md
+and issues/02-attendees.md. Read issues/03-summary.md for the dependency.
+Plan one coding worker per selected issue, with its issue URL, acceptance
+criteria, allowed file, branch/worktree, and required test evidence.
+Issue #3 waits for my review and approval. Do not invent extra tasks.
 Do not start agents or edit files yet.
 ```
 
-The coordinator should propose two independent workers. The summary task waits until you have reviewed both fixes.
+The coordinator should map issue #1 to the capacity worker and issue #2 to the attendee worker. Issue #3 waits until you have reviewed and approved both fixes.
 
-| Task | Allowed file | Test |
+| Issue | Allowed file | Test |
 | --- | --- | --- |
-| Capacity | `src/capacity.js` | `npm run test:capacity` |
-| Attendees | `src/attendees.js` | `npm run test:attendees` |
-| Summary, later | `src/summary.js` | `npm run test:summary` |
+| #1 · Capacity | `src/capacity.js` | `npm run test:capacity` |
+| #2 · Attendees | `src/attendees.js` | `npm run test:attendees` |
+| #3 · Summary, later | `src/summary.js` | `npm run test:summary` |
 
-If the plan gives both workers the same file or starts the summary early, ask the coordinator to correct it.
+Check that each worker owns one issue, that its acceptance criteria match the issue, and that #3 is waiting. If the coordinator invents tasks, gives both workers the same issue or file, or starts #3 early, ask it to correct the plan.
 
 ## Read the skill
 Duration: 5:00
@@ -220,7 +236,7 @@ Duration: 5:00
 Open `.agents/skills/herdr-orchestration/SKILL.md` in your editor. Find the rules that tell the coordinator to:
 
 - Check that the first worker can reply before starting the second.
-- Give each worker its own branch and worktree.
+- Assign exactly one issue to each worker, with its own branch and worktree.
 - Receive READY or BLOCKED messages directly from workers.
 - Wait for your review before combining changes.
 
@@ -228,8 +244,8 @@ Paste into the Antigravity coordinator:
 
 ```text
 Explain which instructions come from the official herdr skill and
-which come from herdr-orchestration. Show the worker assignment and
-return format you will use. Keep this plan-only.
+which come from herdr-orchestration. Show an issue-based assignment and
+a READY handoff containing the same issue URL. Keep this plan-only.
 ```
 
 <figure class="lesson-figure"><a href="codelab-assets/02-skill.png" target="_blank" rel="noopener" aria-label="Enlarge Orchestration skill excerpt"><img src="codelab-assets/02-skill.png" alt="Orchestration skill excerpt" loading="lazy"></a><figcaption>The skill file contains the coordinator’s working rules. Click to enlarge.</figcaption></figure>
@@ -252,8 +268,13 @@ worker in its own worktree. Use Antigravity CLI and Gemini.
 Bootstrap the first worker and require a pushed identity/cwd/route
 receipt before launching the second. Keep the team allowlist current.
 Then brief both independent workers without waiting for either result.
-Capacity owns issue 01; attendees owns issue 02. Each may commit only
-its assigned source file after the targeted suite passes.
+Capacity owns only GitHub issue #1 (issues/01-capacity.md);
+attendees owns only GitHub issue #2 (issues/02-attendees.md).
+Each brief must include its issue URL, acceptance criteria, allowed file,
+branch/worktree, targeted test, and verified return address.
+Each may commit only its assigned source file after the targeted suite passes.
+Include the issue URL and local issue path in every READY or BLOCKED.
+Do not give either worker another issue or let it expand the scope.
 Workers must push READY or BLOCKED directly to this verified pane.
 Yield when workers have the work. No polling, agent wait, --wait,
 watchers, extra helpers, remote pushes, or GitHub writes.
@@ -269,7 +290,7 @@ The first worker sends a short message confirming its pane, folder, branch, and 
 
 The coordinator then assigns both fixes. When each worker finishes, it sends READY with a commit ID and its test result:
 
-<figure class="lesson-figure"><a href="codelab-assets/04-ready.png" target="_blank" rel="noopener" aria-label="Enlarge Two READY handoffs from the real rehearsal"><img src="codelab-assets/04-ready.png" alt="Two READY handoffs from the real rehearsal" loading="lazy"></a><figcaption>Both workers have sent a commit and their test results. Your commit IDs will be different. Click to enlarge.</figcaption></figure>
+<figure class="lesson-figure"><a href="codelab-assets/04-ready.png" target="_blank" rel="noopener" aria-label="Enlarge Two READY handoffs from the real rehearsal"><img src="codelab-assets/04-ready.png" alt="Two READY handoffs from the real rehearsal" loading="lazy"></a><figcaption>The earlier rehearsal used local issue paths in READY messages. In this version, each READY must also include the matching GitHub issue URL. Your commit IDs will be different. Click to enlarge.</figcaption></figure>
 
 Each worker should pass **4 tests** in its own worktree. The original project still has 3 passing and 8 failing tests, and the dashboard still shows 0/0. We haven’t combined the fixes yet.
 
@@ -331,17 +352,19 @@ npm run verify:handoff -- --worktree ../gdg-attendees --file src/attendees.js
 
 Use your own worker IDs, not the ones in screenshots. If verification fails, stop and ask the worker for a correction and a fresh READY message.
 
-Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.
+Match each READY message to its assigned GitHub issue and acceptance criteria. Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.
 
 Once you accept both fixes:
 
 Paste into the Antigravity coordinator:
 
 ```text
-I reviewed both worker commits and their targeted tests.
+I reviewed the commits for GitHub issues #1 and #2 against their
+acceptance criteria and targeted tests.
 Verify their heads still match the reviewed READY handoffs, then
 cherry-pick those two commits into this coordinator checkout.
-Implement issue 03 now. You alone may edit src/summary.js.
+I approve integration for issue #3 (issues/03-summary.md) now.
+You own this integration issue; only edit src/summary.js.
 Reuse both helpers through imports, without duplicating their algorithms.
 Run summary tests, the complete suite, and the demo.
 Report actual outputs and remaining concerns. Leave the summary
@@ -377,7 +400,7 @@ Now return to the dashboard tab you opened earlier and click **Refresh current c
 
 If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.
 
-Read `src/summary.js`: it should import both helpers. The diff from `workshop-start` should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub.
+Read `src/summary.js`: it should import both helpers. The diff from `workshop-start` should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub. The three shared GitHub issues stay open; completing your local exercise does not close them for everyone.
 
 ## Change one rule
 Duration: 3:00

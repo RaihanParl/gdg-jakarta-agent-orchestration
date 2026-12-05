@@ -9,7 +9,7 @@ This teaching version follows the speaker’s always-on PC workflow: isolated co
 
 ## Plan
 
-Read AGENTS.md and all three issues. Identify dependencies, writable source files, base revision, targeted tests, and the participant's review point. In plan-only mode, report the plan without creating agents, worktrees, or edits.
+Start with the issues selected by the participant; do not turn a vague file assignment into invented work. Read AGENTS.md and all three issue briefs in issues/. They link to the corresponding GitHub issues. Use the checked-in briefs as the fixed workshop baseline. Create an explicit issue-to-owner mapping: #1 to the capacity worker, #2 to the attendee worker, and #3 to the coordinator only after participant review and approval. Assign exactly one issue to each coding worker; workers do not take a second issue or expand their scope. Identify dependencies, writable source files, base revision, targeted tests, and the participant's review point. In plan-only mode, report the plan without creating agents, worktrees, or edits.
 
 ## Establish push delivery
 
@@ -25,11 +25,11 @@ On the participant's execute instruction, create two local branches and sibling 
 
 Start at most two named Antigravity CLI workers in sibling panes, using their own worktree as cwd and preserving participant focus. Use a Gemini model available to the participant. The configured agent kind for this lab is agy; inspect installed help before launch. Do not copy a saved worker preference from the presenter's machine.
 
-After the first bootstrap receipt and verification of both worker addresses, send both independent substantive briefs without waiting for either result. Include issue path, writable source file, exact worktree/branch, coordinator push target and team allowlist, acceptance criteria, targeted test, and endpoint. Worker 01 owns src/capacity.js. Worker 02 owns src/attendees.js. They may commit only their assigned source file on their own branch after tests pass. No remote push or GitHub writes.
+After the first bootstrap receipt and verification of both worker addresses, send both independent substantive briefs without waiting for either result. Include the GitHub issue URL, local issue path, acceptance criteria, writable source file, exact worktree/branch, coordinator push target and team allowlist, targeted test, and endpoint. Worker 01 owns src/capacity.js. Worker 02 owns src/attendees.js. They may commit only their assigned source file on their own branch after tests pass. No remote push or GitHub writes.
 
 ## Handoffs
 
-Workers push only a bootstrap receipt, actionable BLOCKED, READY, REVIEW/FIX, or COMPLETE. A READY handoff includes issue, worktree, branch, commit SHA, changed file, actual test command/outcome, and blockers. If more detail needs a durable file, push its path as well. A report file alone is not a notification.
+Workers push only a bootstrap receipt, actionable BLOCKED, READY, REVIEW/FIX, or COMPLETE. A READY or BLOCKED handoff identifies the GitHub issue URL and local issue path. A READY handoff includes worktree, branch, commit SHA, changed file, actual test command/outcome, and blockers. If more detail needs a durable file, push its path as well. A report file alone is not a notification.
 
 Resolve contract questions from the issue or ask the participant when the contract is ambiguous. Relay only relevant context to the other worker. One-time prerequisite inspection, diagnosis of a reported failure, and post-action verification are allowed. Routine status reads and lifecycle waits are not the notification mechanism. A quiet or idle agent does not prove a completed deliverable.
 

@@ -33,15 +33,15 @@ Open the URL printed in the terminal, normally http://localhost:4173. Leave this
 
 The page reads `src/summary.js`. Refresh after integration to see your changes. The online preview always shows the unfinished starter; your edits appear in the local app.
 
-## The work
+## Pick the issues
 
-| Task | File |
+| GitHub issue | Allowed file |
 | --- | --- |
-| [Count confirmed seats](issues/01-capacity.md) | `src/capacity.js` |
-| [Count unique confirmed emails](issues/02-attendees.md) | `src/attendees.js` |
-| [Combine both results](issues/03-summary.md) | `src/summary.js` |
+| [#1: Count confirmed seats](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1) | `src/capacity.js` |
+| [#2: Count unique confirmed emails](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/2) | `src/attendees.js` |
+| [#3: Combine both results](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3) | `src/summary.js` |
 
-Two workers handle the first two tasks in separate worktrees. You review their commits before the coordinator combines them and writes the summary. Keep changes local; no PR or deployment is needed.
+You select issues #1 and #2. The orchestrator checks their acceptance criteria and dependencies, then assigns exactly one issue to each worker in separate worktrees. `issues/` contains offline copies. You review each tested commit against its issue before approving issue #3, which the coordinator handles as the integration issue. Keep changes local; no PR or deployment is needed. Leave the shared GitHub issues open for other attendees.
 
 Run `npm test` for the full suite, or `npm run test:capacity`, `npm run test:attendees`, and `npm run test:summary` for each task. `npm run demo` prints the summary as JSON.
 
